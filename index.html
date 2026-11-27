@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoFluxo — sabe para onde vai o teu dinheiro</title>
+<meta name="description" content="Sabe para onde vai o teu dinheiro, todos os dias, sem escrever nada. M-Pesa, e-Mola e banco num só ecrã. 500 MT uma vez; 14 dias para devolver.">
+<meta name="theme-color" content="#0b7d66">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="faixa" aria-hidden="true"></div>
+<main>
+  <header class="topo">
+    <div class="marca">Auto<span>Fluxo</span></div>
+    <nav><a href="afiliados.html">Ganhar por partilhar</a></nav>
+  </header>
+
+  <h1>Sabes para onde foi o teu dinheiro?</h1>
+  <p class="subtitulo">Com o AutoFluxo passas a saber. Todos os dias, sem escrever nada.</p>
+
+  <!-- Vídeo promocional: pôr o ficheiro em video/autofluxo_promo.mp4 (vertical, até ~20 MB). Sem ficheiro, este bloco esconde-se sozinho. -->
+  <div class="video" id="bloco-video">
+    <video id="video" controls playsinline preload="metadata" src="video/autofluxo_promo.mp4"></video>
+  </div>
+
+  <div class="selos">
+    <span class="selo forte">500 MT · pagamento único</span>
+    <span class="selo">Devolução em 14 dias</span>
+    <span class="selo">Android</span>
+  </div>
+
+  <div class="duplo">
+    <a class="btn" href="https://github.com/fixersolutionstech-jpg/autofluxo/releases/latest/download/AutoFluxo.apk">⬇ Descarregar</a>
+    <button class="btn abre-pagar" id="btn-pagar" type="button" aria-expanded="false" aria-controls="pagar">Pagar 500 MT</button>
+  </div>
+
+  <!-- Painel de pagamento (abre com o botão Pagar) -->
+  <section id="pagar" class="cartao destaque oculto" aria-label="Pagar">
+    <h2 style="margin-top:0">Pagar por M-Pesa</h2>
+    <p><strong>1.</strong> Envia <strong>500 MT</strong> para:</p>
+    <div class="num-mpesa">
+      <strong id="num">84 398 4003</strong>
+      <button class="btn sec mini" id="btn-copiar" type="button">Copiar</button>
+    </div>
+    <p class="mut pequeno">Nome no M-Pesa: <strong>Melven Panguene</strong> (AutoFluxo / Fixer Solutions Technologies). <a href="tel:*150%23">Abrir o M-Pesa (*150#)</a></p>
+    <p><strong>2.</strong> Preenche e toca no botão: a mensagem segue já escrita para o nosso WhatsApp.</p>
+    <label for="f-nome">O teu nome</label>
+    <input id="f-nome" autocomplete="name" maxlength="40">
+    <label for="f-conf">Código de confirmação do SMS do M-Pesa</label>
+    <input id="f-conf" autocomplete="off" autocapitalize="characters" placeholder="ex.: DK41AB2CD3" maxlength="20">
+    <label for="f-id">ID da app <span class="mut">(se já instalaste: Definições → Licença)</span></label>
+    <input id="f-id" autocomplete="off" autocapitalize="characters" placeholder="AF-XXXX-XXXX (pode ficar para depois)" maxlength="14">
+    <p class="mut pequeno oculto" id="ref-info">Indicado por: <strong id="ref-val"></strong></p>
+    <p class="erro" id="f-erro" role="alert"></p>
+    <button class="btn" id="btn-paguei" type="button">Já paguei: enviar pelo WhatsApp</button>
+    <p class="mut pequeno"><strong>3.</strong> Recebes o teu código de activação pelo WhatsApp, normalmente no mesmo dia (até 24 horas).</p>
+  </section>
+
+  <div class="identidade">
+    <p><strong>Passas a ter controlo.</strong> Passas a ter espaço mental.</p>
+    <p>Passas a ter as contas organizadas, sem precisar de contabilista.</p>
+  </div>
+
+  <h2>14 dias sem risco</h2>
+  <div class="cartao garantia">
+    <div class="icone" aria-hidden="true">↺</div>
+    <div>
+      <p><strong>Pagas hoje e começas já.</strong> Se em 14 dias o AutoFluxo não servir para ti, devolvemos os 500 MT. Basta enviar "DEVOLUÇÃO" no WhatsApp com o código de confirmação do pagamento. <a href="termos.html">Ver o termo de uso</a>.</p>
+    </div>
+  </div>
+
+  <h2>O que ganhas</h2>
+  <div class="cartao">
+    <ul class="lista">
+      <li class="sim"><strong>Fim do mês sem sustos:</strong> vês o que entrou, o que saiu e em quê</li>
+      <li class="sim"><strong>Todo o teu dinheiro num só ecrã:</strong> M-Pesa, e-Mola e banco, com o saldo certo</li>
+      <li class="sim"><strong>Vês as fugas:</strong> taxas e pequenas despesas que no fim do mês pesam</li>
+      <li class="sim"><strong>Sem esforço:</strong> nada para escrever, um toque para confirmar</li>
+      <li class="sim"><strong>Só tu vês:</strong> os teus números ficam no teu telemóvel</li>
+    </ul>
+    <p class="mut pequeno">Funciona com os SMS de M-Pesa, e-Mola, EDM, Standard Bank e BIM. Só Android. Ao instalar, o Android pode mostrar um aviso do Play Protect: é normal em apps fora da loja. Xiaomi/Redmi: liga o "arranque automático" da app.</p>
+  </div>
+
+  <h2>Ganha por partilhar</h2>
+  <div class="cartao destaque">
+    <p>Partilha o vídeo e o teu link no estado do WhatsApp, no Facebook, no TikTok ou com amigos. <strong>Por cada pessoa que comprar pelo teu link, ganhas 10% de comissão.</strong> Quanto mais partilhas e mais pessoas compram, mais ganhas. Não há limite.</p>
+    <p class="mut pequeno" id="estado-af">Torna-te afiliado para o teu link levar o teu código; sem isso, a partilha não conta para ti.</p>
+    <div class="trio">
+      <button class="btn sec" id="btn-part-video" type="button">Partilhar o vídeo</button>
+      <button class="btn sec" id="btn-part-link" type="button">Partilhar o link</button>
+    </div>
+    <a class="btn" id="btn-afiliado" href="afiliados.html">Tornar-me afiliado</a>
+  </div>
+
+  <footer>
+    <h2 style="margin-top:0;font-size:1.05rem;color:var(--tx)">Contactos</h2>
+    <div class="contactos">
+      <a class="contacto" id="ct-whatsapp" href="https://wa.me/258843984003" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span><strong>WhatsApp</strong><small>+258 84 398 4003</small></span></a>
+      <a class="contacto" href="mailto:fixersolutions.tech@gmail.com?subject=AutoFluxo"><span class="ic" aria-hidden="true">✉</span><span><strong>Email</strong><small>fixersolutions.tech@gmail.com</small></span></a>
+    </div>
+    <p>© <span id="ano">2026</span> Fixer Solutions Technologies (FIXER SOLUTIONS, SU, LDA), Maputo. Todos os direitos reservados. <a href="termos.html">Termo de uso</a>.</p>
+  </footer>
+</main>
+<script src="partilha.js"></script>
+<script>
+(function () {
+  var WHATSAPP = '258843984003';
+  var $ = function (id) { return document.getElementById(id); };
+  var wa = function (t) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t); };
+  var limpar = function (v, n) { return (v || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, n); };
+
+  // Link de afiliado: ?ref=CODIGO fica guardado neste telemóvel (vale se a pessoa voltar mais tarde).
+  var ref = limpar(new URLSearchParams(location.search).get('ref'), 12);
+  try { if (ref) localStorage.setItem('af_ref', ref); else ref = localStorage.getItem('af_ref') || ''; } catch (e) {}
+  if (ref) { $('ref-val').textContent = ref; $('ref-info').classList.remove('oculto'); }
+
+  // Sem ficheiro de vídeo, esconde o bloco.
+  $('video').addEventListener('error', function () { $('bloco-video').classList.add('oculto'); });
+
+  // Se este telemóvel já é afiliado, a partilha leva o código dele.
+  var meu = Partilha.meuCodigo();
+  if (meu) {
+    $('estado-af').textContent = 'O teu código: ' + meu + '. Tudo o que partilhares daqui já leva o teu link.';
+    $('btn-afiliado').textContent = 'Ver o meu painel de afiliado';
+  }
+  $('btn-part-link').addEventListener('click', function () { Partilha.link(); });
+  $('btn-part-video').addEventListener('click', function () { Partilha.video(this); });
+
+  $('ct-whatsapp').href = wa('AUTOFLUXO' + (ref ? ' ' + ref : '') + '\nOlá! Tenho uma dúvida.');
+  $('ano').textContent = new Date().getFullYear();
+
+  var abrirPagar = function () {
+    $('pagar').classList.remove('oculto'); $('btn-pagar').setAttribute('aria-expanded', 'true');
+    $('pagar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.abre-pagar'), function (b) { b.addEventListener('click', abrirPagar); });
+  if (location.hash === '#pagar') abrirPagar();
+
+  $('btn-copiar').addEventListener('click', function () {
+    var b = this, ok = function () { b.textContent = 'Copiado ✓'; setTimeout(function () { b.textContent = 'Copiar'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText('843984003').then(ok, ok); else ok();
+  });
+
+  $('btn-paguei').addEventListener('click', function () {
+    var nome = ($('f-nome').value || '').trim().slice(0, 40);
+    var conf = limpar($('f-conf').value, 20), id = limpar($('f-id').value, 14);
+    if (nome.length < 2) { $('f-erro').textContent = 'Escreve o teu nome.'; $('f-nome').focus(); return; }
+    if (conf.length < 6) { $('f-erro').textContent = 'Escreve o código de confirmação do SMS do M-Pesa.'; $('f-conf').focus(); return; }
+    if (id && !/^AF-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) { $('f-erro').textContent = 'O ID tem a forma AF-XXXX-XXXX (ou deixa vazio e envias depois).'; $('f-id').focus(); return; }
+    $('f-erro').textContent = '';
+    location.href = wa('AUTOFLUXO PAGUEI\nNome: ' + nome + '\nConfirmação M-Pesa: ' + conf +
+      '\nID: ' + (id || '(envio depois)') + (ref ? '\nIndicado por: ' + ref : ''));
+  });
+})();
+</script>
+</body>
+</html>

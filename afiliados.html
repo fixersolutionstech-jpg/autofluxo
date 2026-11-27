@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoFluxo — Ganha por partilhar</title>
+<meta name="description" content="Inscreve-te, recebe o teu link e ganha 10% de comissão por cada pessoa que comprar o AutoFluxo pelo teu link.">
+<meta name="theme-color" content="#0b7d66">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="faixa" aria-hidden="true"></div>
+<main>
+  <header class="topo">
+    <div class="marca">Auto<span>Fluxo</span> · afiliados</div>
+    <nav><a href="index.html">AutoFluxo</a></nav>
+  </header>
+
+  <h1>Ganha por partilhar</h1>
+  <p>Inscreve-te em 1 minuto e recebes o teu link. Partilha o vídeo e o link com quem quiseres: <strong>por cada pessoa que comprar o AutoFluxo pelo teu link, ganhas 10% de comissão.</strong> Quanto mais partilhas e mais pessoas compram, mais ganhas. Não há limite.</p>
+
+  <!-- Inscrição -->
+  <section class="cartao destaque" id="inscricao">
+    <h2 style="margin-top:0">Inscrever-me</h2>
+    <label for="f-nome">O teu nome</label>
+    <input id="f-nome" autocomplete="name" maxlength="40">
+    <label for="f-cod">O teu código <span class="mut">(podes mudar: letras e números)</span></label>
+    <input id="f-cod" autocomplete="off" autocapitalize="characters" maxlength="10" placeholder="ex.: TIA05">
+    <p class="erro" id="f-erro" role="alert"></p>
+    <button class="btn" id="btn-criar" type="button">Criar o meu link</button>
+  </section>
+
+  <!-- Resultado (aparece depois de criar) -->
+  <section class="cartao destaque oculto" id="resultado">
+    <h2 style="margin-top:0">O teu link</h2>
+    <div class="link-af" id="link"></div>
+    <div class="duplo">
+      <button class="btn" id="btn-part-video" type="button">Partilhar o vídeo</button>
+      <button class="btn" id="btn-part-link" type="button">Partilhar o link</button>
+    </div>
+    <button class="btn sec" id="btn-copiar" type="button">Copiar o link</button>
+    <p><strong>Último passo:</strong> confirma a inscrição no WhatsApp. É por lá que te avisamos de cada compra e te pagamos.</p>
+    <button class="btn" id="btn-confirmar" type="button">Confirmar inscrição no WhatsApp</button>
+    <p class="mut pequeno">O link já funciona. Se outra pessoa já tiver este código, avisamos-te no WhatsApp e damos-te outro.</p>
+    <div class="duplo">
+      <button class="btn sec" id="btn-saldo" type="button">Ver quanto já ganhei</button>
+      <button class="btn sec" id="btn-outro" type="button">Usar outro código</button>
+    </div>
+  </section>
+
+  <div class="cartao">
+    <label for="f-n">Pessoas que compraram pelo teu link: <strong id="n-val">10</strong></label>
+    <input id="f-n" type="range" min="1" max="50" value="10">
+    <p class="grande" id="total">500 MT</p>
+    <p class="mut pequeno">Exemplo de cálculo da tua comissão. O que recebes depende só de quantas pessoas compram pelo teu link: não é um rendimento garantido.</p>
+  </div>
+
+  <h2>Como funciona</h2>
+  <ol class="passos">
+    <li><h3>Inscreve-te e recebe o teu link</h3><p>Grátis. Não precisas de ter comprado o AutoFluxo.</p></li>
+    <li><h3>Partilha o vídeo e o link</h3><p>No estado do WhatsApp, Facebook, TikTok ou directamente com amigos. O botão "Partilhar o vídeo" envia o vídeo do AutoFluxo já com o teu link.</p></li>
+    <li><h3>Alguém compra pelo teu link</h3><p>A compra fica marcada com o teu código. Conta quando passarem os <strong>14 dias de devolução</strong> sem a pessoa pedir o dinheiro de volta.</p></li>
+    <li><h3>Recebes a comissão</h3><p>10% de cada compra. Pagamos por M-Pesa quando juntares <strong>5 compras (250 MT)</strong>, para as taxas não comerem o valor.</p></li>
+  </ol>
+
+  <h2>Regras</h2>
+  <div class="cartao">
+    <ul class="lista">
+      <li class="sim">Entrar é grátis: nunca pagas para ser afiliado</li>
+      <li class="sim">Ganhas só pelas compras feitas com o teu link ou o teu código (não há ganhos sobre outros afiliados)</li>
+      <li class="nao">Comprar para ti próprio com o teu link não conta</li>
+      <li class="nao">O mesmo telemóvel ou o mesmo contacto conta uma só vez</li>
+      <li class="nao">Não prometas coisas que a app não faz (por exemplo, "funciona no iPhone")</li>
+    </ul>
+    <p class="mut pequeno">A Fixer valida cada compra e pode mudar estas regras com aviso nesta página; o que já foi contado mantém-se.</p>
+  </div>
+
+  <footer>
+    <h2 style="margin-top:0;font-size:1.05rem;color:var(--tx)">Contactos</h2>
+    <div class="contactos">
+      <a class="contacto" id="ct-whatsapp" href="https://wa.me/258843984003" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span><strong>WhatsApp</strong><small>+258 84 398 4003</small></span></a>
+      <a class="contacto" href="mailto:fixersolutions.tech@gmail.com?subject=AutoFluxo"><span class="ic" aria-hidden="true">✉</span><span><strong>Email</strong><small>fixersolutions.tech@gmail.com</small></span></a>
+    </div>
+    <p>© <span id="ano">2026</span> Fixer Solutions Technologies (FIXER SOLUTIONS, SU, LDA), Maputo. Todos os direitos reservados. <a href="termos.html">Termo de uso</a>.</p>
+  </footer>
+</main>
+<script src="partilha.js"></script>
+<script>
+(function () {
+  var WHATSAPP = '258843984003';
+  var $ = function (id) { return document.getElementById(id); };
+  var wa = function (t) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t); };
+  var semAcentos = function (s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var limparCod = function (s) { return semAcentos(s).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10); };
+  var base = location.href.replace(/[?#].*$/, '').replace(/afiliados\.html$/, '');
+  var linkDe = function (c) { return base + '?ref=' + c; };
+  var fmt = function (n) { return n.toLocaleString('pt-PT').replace(/ | /g, '.') + ' MT'; };
+  $('ano').textContent = new Date().getFullYear();
+
+  // Sugere o código a partir do nome (até 6 letras + 2 algarismos).
+  var sugerido = false;
+  $('f-nome').addEventListener('input', function () {
+    if ($('f-cod').value && !sugerido) return;
+    var l = limparCod(this.value).replace(/[0-9]/g, '').slice(0, 6);
+    $('f-cod').value = l ? l + String(10 + Math.floor(Math.random() * 90)) : '';
+    sugerido = true;
+  });
+  $('f-cod').addEventListener('input', function () { sugerido = false; });
+
+  var guardado = null;
+  try { guardado = JSON.parse(localStorage.getItem('af_meu') || 'null'); } catch (e) {}
+
+  var mostrar = function (d) {
+    $('link').textContent = linkDe(d.cod);
+    $('inscricao').classList.add('oculto');
+    $('resultado').classList.remove('oculto');
+  };
+  if (guardado && guardado.cod) mostrar(guardado);
+
+  $('btn-criar').addEventListener('click', function () {
+    var nome = ($('f-nome').value || '').trim().slice(0, 40), cod = limparCod($('f-cod').value);
+    if (nome.length < 2) { $('f-erro').textContent = 'Escreve o teu nome.'; $('f-nome').focus(); return; }
+    if (cod.length < 3) { $('f-erro').textContent = 'O código precisa de 3 a 10 letras ou números.'; $('f-cod').focus(); return; }
+    $('f-erro').textContent = '';
+    guardado = { nome: nome, cod: cod };
+    try { localStorage.setItem('af_meu', JSON.stringify(guardado)); } catch (e) {}
+    mostrar(guardado);
+    $('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('btn-part-link').addEventListener('click', function () { Partilha.link(); });
+  $('btn-part-video').addEventListener('click', function () { Partilha.video(this); });
+  $('btn-copiar').addEventListener('click', function () {
+    var b = this, ok = function () { b.textContent = 'Copiado ✓'; setTimeout(function () { b.textContent = 'Copiar o link'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(linkDe(guardado.cod)).then(ok, ok); else ok();
+  });
+  $('btn-confirmar').addEventListener('click', function () {
+    location.href = wa('AUTOFLUXO AFILIADO\nNome: ' + guardado.nome + '\nCódigo: ' + guardado.cod + '\nLink: ' + linkDe(guardado.cod));
+  });
+  $('btn-saldo').addEventListener('click', function () {
+    location.href = wa('AUTOFLUXO SALDO AFILIADO\nCódigo: ' + guardado.cod);
+  });
+  $('btn-outro').addEventListener('click', function () {
+    try { localStorage.removeItem('af_meu'); } catch (e) {}
+    $('resultado').classList.add('oculto'); $('inscricao').classList.remove('oculto');
+    $('f-cod').value = ''; $('f-cod').focus();
+  });
+
+  var actualizar = function () { var n = +$('f-n').value; $('n-val').textContent = n; $('total').textContent = fmt(n * 50); };
+  $('f-n').addEventListener('input', actualizar); actualizar();
+})();
+</script>
+</body>
+</html>
