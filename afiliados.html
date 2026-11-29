@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AutoFluxo — Ganha por partilhar</title>
-<meta name="description" content="Inscreve-te, recebe o teu link e ganha 10% de comissão por cada pessoa que comprar o AutoFluxo pelo teu link.">
+<meta name="description" content="Inscreve-te, recebe o teu link e ganha 20% de cada pagamento, durante 12 meses, de quem activar o AutoFluxo pelo teu link.">
 <meta name="theme-color" content="#0b7d66">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -17,7 +17,7 @@
   </header>
 
   <h1>Ganha por partilhar</h1>
-  <p>Inscreve-te em 1 minuto e recebes o teu link. Partilha o vídeo e o link com quem quiseres: <strong>por cada pessoa que comprar o AutoFluxo pelo teu link, ganhas 10% de comissão.</strong> Quanto mais partilhas e mais pessoas compram, mais ganhas. Não há limite.</p>
+  <p>Inscreve-te em 1 minuto e recebes o teu link. Partilha o vídeo e o link com quem quiseres: <strong>ganhas 20% de cada pagamento de quem activar o AutoFluxo pelo teu link, durante 12 meses (100 MT por cada Fundador).</strong> Quanto mais partilhas e mais pessoas compram, mais ganhas. Não há limite.</p>
 
   <!-- Inscrição -->
   <section class="cartao destaque" id="inscricao">
@@ -51,7 +51,7 @@
   <div class="cartao">
     <label for="f-n">Pessoas que compraram pelo teu link: <strong id="n-val">10</strong></label>
     <input id="f-n" type="range" min="1" max="50" value="10">
-    <p class="grande" id="total">500 MT</p>
+    <p class="grande" id="total">1 000 MT</p>
     <p class="mut pequeno">Exemplo de cálculo da tua comissão. O que recebes depende só de quantas pessoas compram pelo teu link: não é um rendimento garantido.</p>
   </div>
 
@@ -60,7 +60,7 @@
     <li><h3>Inscreve-te e recebe o teu link</h3><p>Grátis. Não precisas de ter comprado o AutoFluxo.</p></li>
     <li><h3>Partilha o vídeo e o link</h3><p>No estado do WhatsApp, Facebook, TikTok ou directamente com amigos. O botão "Partilhar o vídeo" envia o vídeo do AutoFluxo já com o teu link.</p></li>
     <li><h3>Alguém compra pelo teu link</h3><p>A compra fica marcada com o teu código. Conta quando passarem os <strong>14 dias de devolução</strong> sem a pessoa pedir o dinheiro de volta.</p></li>
-    <li><h3>Recebes a comissão</h3><p>10% de cada compra. Pagamos por M-Pesa quando juntares <strong>5 compras (250 MT)</strong>, para as taxas não comerem o valor.</p></li>
+    <li><h3>Recebes a comissão</h3><p>20% de cada pagamento, durante 12 meses. Pagamos por M-Pesa quando juntares <strong>250 MT</strong>, para as taxas não comerem o valor.</p></li>
   </ol>
 
   <h2>Regras</h2>
@@ -146,7 +146,7 @@
     $('f-cod').value = ''; $('f-cod').focus();
   });
 
-  var actualizar = function () { var n = +$('f-n').value; $('n-val').textContent = n; $('total').textContent = fmt(n * 50); };
+  var actualizar = function () { var n = +$('f-n').value; $('n-val').textContent = n; $('total').textContent = fmt(n * 100); };
   $('f-n').addEventListener('input', actualizar); actualizar();
 })();
 </script>

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04201c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AutoFluxo">
+<title>AutoFluxo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --page:#dff6f0; --card:#ffffff; --card2:#eefaf6; --tx:#073b33; --mut:#3a665d; --ac:#0b7d66; --on:#ffffff;
+  --in:#0b7a57; --out:#b4233c; --tr:#8a5a00; --trbg:#fff4d6; --linha:#c4e6dc; --nav:#ffffffee;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --page:#04201c; --card:#0a2e28; --card2:#0e3830; --tx:#eafaf5; --mut:#a6d8cc; --ac:#5eead4; --on:#022c22;
+         --in:#6ee7b7; --out:#fda4af; --tr:#fcd34d; --trbg:#2e2608; --linha:#1d4a41; --nav:#04201cee; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--tx);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto}
+.faixa{height:6px;margin:0 -16px;background:repeating-linear-gradient(90deg,var(--ac) 0 18px,var(--tr) 18px 26px,var(--out) 26px 32px,var(--ac) 32px 50px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
+header h1{font-size:20px;margin:0;font-weight:800}
+header h1 span{color:var(--ac)}
+#estado-lic{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--card);border:1px solid var(--linha)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin:12px 0}
+.card.aviso{background:var(--trbg);border-color:var(--tr)}
+.card.mal{border-color:var(--out)}
+h2{font-size:15px;margin:0 0 8px}
+label.l{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.7px;font-weight:600}
+.mut{color:var(--mut)}.peq{font-size:13px}
+.total{font:800 32px/1.2 ui-monospace,"SF Mono",Menlo,monospace;margin:2px 0}
+.linha{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.linha:last-child{border:0}
+.linha b{font-family:ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap}
+.v.entrada{color:var(--in)}.v.saida{color:var(--out)}.v.transferencia{color:var(--tr)}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:10px 4px;border-radius:9px;font:600 14px inherit;font-family:inherit}
+.seg button.on[data-v=saida]{background:var(--out);color:#fff}
+.seg button.on[data-v=entrada]{background:var(--in);color:#fff}
+.seg button.on[data-v=transferencia]{background:var(--tr);color:#fff}
+.valor{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--linha);padding:4px 0}
+.valor input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:700 34px ui-monospace,Menlo,monospace;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--linha);background:var(--card2);color:var(--tx);padding:8px 12px;border-radius:999px;font:500 14px inherit;font-family:inherit}
+.chips button.on{border-color:var(--ac);background:var(--ac);color:var(--on)}
+input.t,textarea.t{width:100%;background:var(--card2);border:1px solid var(--linha);color:var(--tx);border-radius:12px;padding:12px;font:16px inherit;font-family:inherit;outline:none}
+textarea.t{min-height:120px;resize:vertical}
+input.t:focus,textarea.t:focus{border-color:var(--ac)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:block;width:100%;border:0;border-radius:14px;min-height:50px;padding:14px;font:700 16px inherit;font-family:inherit;margin-top:14px;background:var(--ac);color:var(--on);text-align:center;text-decoration:none}
+.btn.sec{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn.neg{background:transparent;color:var(--out);border:2px solid var(--out)}
+.btn:disabled{opacity:.5}
+.sms{font-size:12px;color:var(--mut);background:var(--card2);border-radius:10px;padding:10px;margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
+.pend{border-left:5px solid var(--tr)}
+.vazio{text-align:center;color:var(--mut);padding:26px 0}
+.barra{height:6px;border-radius:3px;background:var(--card2);margin-top:4px}
+.barra i{display:block;height:6px;border-radius:3px;background:var(--out)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:flex;max-width:600px;margin:0 auto}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 0 8px;font:600 11px inherit;font-family:inherit;position:relative}
+nav button b{display:block;font-size:20px;line-height:1.2}
+nav button.on{color:var(--ac)}
+.badge{position:absolute;top:4px;left:56%;background:var(--out);color:#fff;font-size:11px;border-radius:999px;padding:1px 6px;display:none}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--tx);color:var(--page);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.id{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--ac);text-align:center;padding:10px;background:var(--card2);border-radius:12px;user-select:all;-webkit-user-select:all}
+ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="faixa"></div>
+<header>
+  <h1>Auto<span>Fluxo</span></h1>
+  <span id="estado-lic"></span>
+</header>
+
+<!-- INÍCIO -->
+<section class="view on" id="v-ini">
+  <div class="card" id="aviso-lic" style="display:none"></div>
+  <div class="card">
+    <label class="l" style="margin-top:0">Saldo total</label>
+    <div class="total" id="total">—</div>
+    <div id="saldos" style="margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <div class="row" style="align-items:center">
+      <button class="btn sec" style="margin:0;flex:0 0 48px;min-height:40px;padding:6px" onclick="mudarMes(-1)" aria-label="Mês anterior">‹</button>
+      <div id="mes-tit" style="text-align:center;font-weight:700"></div>
+      <button class="btn sec" style="margin:0;flex:0 0 48px;min-height:40px;padding:6px" onclick="mudarMes(1)" aria-label="Mês seguinte">›</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div><label class="l" style="margin-top:0">Entradas</label><b class="v entrada" id="r-ent">—</b></div>
+      <div><label class="l" style="margin-top:0">Saídas</label><b class="v saida" id="r-sai">—</b></div>
+    </div>
+    <label class="l">Resultado do mês</label>
+    <div class="total" id="r-res" style="font-size:24px">—</div>
+    <label class="l">Saídas por categoria</label>
+    <div id="r-cat"></div>
+  </div>
+  <div class="card">
+    <label class="l" style="margin-top:0">Recentes</label>
+    <div id="recentes"></div>
+  </div>
+</section>
+
+<!-- SMS: importar / colar -->
+<section class="view" id="v-sms">
+  <div class="card">
+    <h2>Importar os SMS do atalho</h2>
+    <p class="mut peq">Escolhe o ficheiro <b>autofluxo.txt</b> (Ficheiros → iCloud Drive → Atalhos). Podes importar o mesmo ficheiro as vezes que quiseres: os SMS já importados não se repetem.</p>
+    <input type="file" id="ficheiro" accept=".txt,text/plain" style="display:none" onchange="importarFicheiro(this)">
+    <button class="btn" onclick="$('#ficheiro').click()">Importar ficheiro de SMS</button>
+  </div>
+  <div class="card">
+    <h2>Colar SMS</h2>
+    <p class="mut peq">Na app Mensagens, toca e mantém o SMS → Copiar. Depois cola aqui (podes colar vários, separados por uma linha em branco).</p>
+    <textarea class="t" id="colado" placeholder="Confirmado ABC123XYZ. Transferiste 500.00MT…"></textarea>
+    <button class="btn" onclick="colar()">Ler SMS colado</button>
+  </div>
+  <p class="mut peq" style="text-align:center">Os SMS são lidos aqui, neste iPhone. Nada é enviado à Fixer. <a href="guia.html" style="color:var(--ac)">Como configurar o atalho</a></p>
+</section>
+
+<!-- APROVAR -->
+<section class="view" id="v-apr">
+  <div id="lista-pend"></div>
+</section>
+
+<!-- REGISTAR -->
+<section class="view" id="v-reg">
+  <div class="card" id="form-reg"></div>
+</section>
+
+<!-- DEFINIÇÕES -->
+<section class="view" id="v-def">
+  <div class="card" id="cartao-lic">
+    <h2>Licença</h2>
+    <div class="linha"><span>Estado</span><b id="lic-estado"></b></div>
+    <label class="l">ID deste iPhone</label>
+    <div class="id" id="lic-id"></div>
+    <div id="lic-activar">
+      <p class="mut peq">Envia o ID à Fixer e cola aqui o código que receberes. O código só funciona neste iPhone.</p>
+      <button class="btn sec" onclick="enviarId()">Enviar o meu ID</button>
+      <label class="l">Código de activação</label>
+      <textarea class="t" id="lic-codigo" style="min-height:90px" placeholder="XXXXXX-XXXXXX-…" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
+      <button class="btn" onclick="activar()">Activar</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Saldos iniciais</h2>
+    <p class="mut peq">Quanto tinhas em cada conta quando começaste (ex.: Caixa=500, M-Pesa=1200).</p>
+    <input class="t" id="d-saldos" inputmode="text">
+    <button class="btn sec" onclick="guardarSaldos()">Guardar saldos iniciais</button>
+  </div>
+  <div class="card">
+    <h2>Contas e categorias</h2>
+    <label class="l">Contas (separadas por vírgula)</label><input class="t" id="d-contas">
+    <label class="l">Categorias de saída</label><input class="t" id="d-cs">
+    <label class="l">Categorias de entrada</label><input class="t" id="d-ce">
+    <button class="btn sec" onclick="guardarDef()">Guardar</button>
+  </div>
+  <div class="card">
+    <h2>Cópia e Excel</h2>
+    <p class="mut peq">Os dados vivem só neste iPhone. Faz uma cópia todas as semanas e guarda-a em Ficheiros ou no iCloud.</p>
+    <button class="btn sec" onclick="exportarCSV()">Exportar tudo para Excel (CSV)</button>
+    <button class="btn sec" onclick="exportarCopia()">Guardar cópia de segurança</button>
+    <input type="file" id="f-copia" accept=".json,application/json" style="display:none" onchange="restaurarCopia(this)">
+    <button class="btn sec" onclick="$('#f-copia').click()">Restaurar cópia de segurança</button>
+    <p class="mut peq" id="ult-copia"></p>
+  </div>
+  <div class="card">
+    <h2>Sobre</h2>
+    <p class="mut peq">AutoFluxo Web <span id="versao"></span> · Fixer Solutions Technologies · <a href="guia.html" style="color:var(--ac)">Guia do iPhone</a> · <a href="../termos.html" style="color:var(--ac)">Termos</a></p>
+    <button class="btn neg" onclick="apagar()">Apagar os dados deste iPhone</button>
+  </div>
+</section>
+
+<nav><div class="in">
+  <button data-v="ini" class="on"><b>◎</b>Início</button>
+  <button data-v="sms"><b>⇩</b>SMS</button>
+  <button data-v="apr"><b>✓</b>Aprovar<span class="badge" id="badge"></span></button>
+  <button data-v="reg"><b>＋</b>Registar</button>
+  <button data-v="def"><b>⚙</b>Definições</button>
+</div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="parser.js"></script>
+<script src="calculos.js"></script>
+<script src="ponte.js"></script>
+<script src="local.js"></script>
+<script src="importar.js"></script>
+<script src="licenca.js"></script>
+<script>
+const VERSAO = '1.0';
+const DEF = {
+  contas: ['Caixa', 'M-Pesa', 'e-Mola', 'Banco'],
+  cs: ['Alimentação', 'Transporte', 'Casa', 'Comunicação', 'Saúde', 'Educação', 'Família', 'Pessoal', 'Lazer', 'Taxas', 'Outros'],
+  ce: ['Rendimento', 'Salário', 'Outros'],
+};
+let cfg = Object.assign({}, DEF, Ponte.cfg.get());
+
+/* ---------- utilitários ---------- */
+const $ = s => document.querySelector(s);
+const fmt = n => new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n || 0);
+const hoje = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Maputo' });
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const num = s => Number(String(s).replace(/\s/g, '').replace(',', '.')) || 0;
+const SINAL = { entrada: '+', saida: '−', transferencia: '⇄' };
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+const H = b => Local.handle(b);
+
+/* ---------- licença ---------- */
+let lic = { tipo: 'TESTE', dias: LicencaWeb.DIAS_TESTE, podeUsar: true, ate: '' };
+let licDados = Ponte.licenca(LicencaWeb.novoId);
+async function verLicenca() {
+  licDados = Ponte.licenca(LicencaWeb.novoId);
+  const dia = licDados.codigo ? await LicencaWeb.ler(licDados.codigo, licDados.id) : null;
+  lic = LicencaWeb.estado(dia, licDados.inicioTeste, licDados.visto);
+  pintarLicenca();
+}
+function pintarLicenca() {
+  const txt = { ACTIVA: lic.ate ? 'activa até ' + lic.ate : 'activa ✓', TESTE: lic.dias === 1 ? 'teste: último dia' : 'teste: ' + lic.dias + ' dias',
+    TESTE_ACABOU: 'teste terminado', EXPIRADA: 'terminou a ' + lic.ate }[lic.tipo];
+  $('#estado-lic').textContent = txt; $('#estado-lic').style.color = lic.podeUsar ? (lic.tipo === 'TESTE' ? 'var(--tr)' : 'var(--in)') : 'var(--out)';
+  $('#lic-estado').textContent = txt;
+  $('#lic-id').textContent = licDados.id;
+  $('#lic-activar').style.display = lic.tipo === 'ACTIVA' && !lic.ate ? 'none' : 'block';
+  const a = $('#aviso-lic');
+  const mostrar = !lic.podeUsar || (lic.tipo === 'TESTE' && lic.dias <= 5);
+  a.style.display = mostrar ? 'block' : 'none';
+  if (mostrar) {
+    a.className = 'card ' + (lic.podeUsar ? 'aviso' : 'mal');
+    a.innerHTML = `<b>${esc(lic.podeUsar ? (lic.dias === 1 ? 'Último dia de teste' : 'Faltam ' + lic.dias + ' dias de teste') : lic.tipo === 'EXPIRADA' ? 'A tua licença terminou a ' + lic.ate : 'O período de teste terminou')}</b>
+      <p class="mut peq" style="margin:6px 0 0">${lic.podeUsar ? 'Activa já para não parares de aprovar movimentos.' : 'Os SMS continuam a ser lidos, mas para aprovar e registar activa o AutoFluxo.'}</p>
+      <button class="btn" onclick="ir('def')">Activar</button>`;
+  }
+}
+function licenciado() { if (!lic.podeUsar) { toast('Activa o AutoFluxo em Definições → Licença'); return false; } return true; }
+async function activar() {
+  const c = $('#lic-codigo').value.trim();
+  const dia = await LicencaWeb.ler(c, licDados.id);
+  if (dia === null) { toast('Código inválido para este iPhone'); return; }
+  Ponte.cfg.set({ codigo: c }); $('#lic-codigo').value = '';
+  await verLicenca();
+  toast(lic.ate ? 'Activado até ' + lic.ate + ' ✓' : 'AutoFluxo activado ✓');
+}
+async function enviarId() {
+  const t = LicencaWeb.pedido(licDados.id);
+  if (navigator.share) { try { await navigator.share({ text: t }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(t); toast('ID copiado: cola-o no WhatsApp da Fixer'); } catch (e) { toast('Copia o ID que está acima'); }
+}
+
+/* ---------- formulário de movimento ---------- */
+function formMov(el, m, onSave, extra) {
+  m = Object.assign({ tipo: 'saida', valor: '', conta: 'Caixa', conta_destino: '', categoria: '', descricao: '', data: hoje() }, m);
+  const render = () => {
+    const cats = m.tipo === 'entrada' ? cfg.ce : cfg.cs;
+    const chips = (arr, sel, k) => arr.map(c => `<button type="button" data-k="${k}" data-c="${esc(c)}" class="${c === sel ? 'on' : ''}">${esc(c)}</button>`).join('');
+    el.innerHTML = `${extra || ''}
+      <div class="seg">${['saida', 'entrada', 'transferencia'].map(t =>
+        `<button type="button" data-v="${t}" class="${m.tipo === t ? 'on' : ''}">${{ saida: 'Saída', entrada: 'Entrada', transferencia: 'Transferir' }[t]}</button>`).join('')}</div>
+      <label class="l">Valor</label>
+      <div class="valor"><input inputmode="decimal" placeholder="0,00" value="${m.valor === '' ? '' : esc(String(m.valor).replace('.', ','))}"><span class="mut">MZN</span></div>
+      <label class="l">${m.tipo === 'transferencia' ? 'De' : 'Conta'}</label>
+      <div class="chips">${chips(cfg.contas, m.conta, 'conta')}</div>
+      ${m.tipo === 'transferencia'
+        ? `<label class="l">Para</label><div class="chips">${chips(cfg.contas.filter(c => c !== m.conta), m.conta_destino, 'conta_destino')}</div>`
+        : `<label class="l">Categoria</label><div class="chips">${chips(cats, m.categoria, 'categoria')}</div>`}
+      <label class="l">Descrição</label><input class="t desc" placeholder="opcional" value="${esc(m.descricao)}">
+      <label class="l">Data</label><input class="t data" type="date" value="${esc(m.data)}">
+      <div class="acoes"></div>`;
+    el.querySelectorAll('.seg button').forEach(b => b.onclick = () => { m.tipo = b.dataset.v; m.categoria = ''; render(); });
+    el.querySelectorAll('.chips button').forEach(b => b.onclick = () => { m[b.dataset.k] = b.dataset.c; if (b.dataset.k === 'conta' && m.conta_destino === m.conta) m.conta_destino = ''; render(); });
+    el.querySelector('.valor input').oninput = e => m.valor = e.target.value;
+    el.querySelector('.desc').oninput = e => m.descricao = e.target.value;
+    el.querySelector('.data').onchange = e => m.data = e.target.value;
+    onSave(el.querySelector('.acoes'), () => {
+      const v = num(m.valor);
+      if (v <= 0) { toast('Indica o valor'); return null; }
+      if (m.tipo === 'transferencia' && !m.conta_destino) { toast('Escolhe a conta de destino'); return null; }
+      if (m.tipo !== 'transferencia' && !m.categoria) { toast('Escolhe a categoria'); return null; }
+      return Object.assign({}, m, { valor: v, conta_destino: m.tipo === 'transferencia' ? m.conta_destino : '' });
+    }, () => { m = { tipo: m.tipo, valor: '', conta: m.conta, conta_destino: '', categoria: '', descricao: '', data: hoje() }; render(); });
+  };
+  render();
+}
+
+function montarRegisto() {
+  formMov($('#form-reg'), {}, (acoes, ler, limpar) => {
+    acoes.innerHTML = '<button class="btn">Guardar</button>';
+    acoes.firstChild.onclick = () => {
+      if (!licenciado()) return;
+      const m = ler(); if (!m) return;
+      m.id = uid(); H({ acao: 'registar', mov: m });
+      limpar(); toast(`${SINAL[m.tipo]} ${fmt(m.valor)} MZN registado`); pintar();
+    };
+  });
+}
+
+/* ---------- aprovar ---------- */
+function pintarPendentes() {
+  const box = $('#lista-pend');
+  const p = H({ acao: 'listar' }).pendentes.sort((a, b) => (a.data + a.criado_em).localeCompare(b.data + b.criado_em));
+  const b = $('#badge'); b.textContent = p.length; b.style.display = p.length ? 'block' : 'none';
+  if (!p.length) { box.innerHTML = '<div class="card vazio">Nada por aprovar ✓<br><span class="peq">Importa ou cola SMS no separador SMS.</span></div>'; return; }
+  box.innerHTML = '';
+  p.forEach(m => {
+    const c = document.createElement('div'); c.className = 'card pend'; box.appendChild(c);
+    formMov(c, m, (acoes, ler) => {
+      acoes.innerHTML = '<div class="row"><button class="btn neg">Rejeitar</button><button class="btn">Aprovar</button></div>';
+      const [bRej, bApr] = acoes.querySelectorAll('button');
+      bApr.onclick = () => {
+        if (!licenciado()) return;
+        const mv = ler(); if (!mv) return;
+        H({ acao: 'aprovar', id: m.id, mov: mv }); toast('Aprovado ✓'); pintar();
+      };
+      bRej.onclick = () => { if (!confirm('Rejeitar este movimento?')) return; H({ acao: 'rejeitar', id: m.id }); toast('Rejeitado'); pintar(); };
+    }, m.sms ? `<div class="sms">${esc(m.sms)}</div>` : '');
+  });
+}
+
+/* ---------- início ---------- */
+let mesSel = hoje().slice(0, 7);
+const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+function mudarMes(d) {
+  let [a, m] = mesSel.split('-').map(Number); m += d;
+  if (m < 1) { m = 12; a--; } if (m > 12) { m = 1; a++; }
+  mesSel = a + '-' + String(m).padStart(2, '0'); pintarInicio();
+}
+function pintarInicio() {
+  const l = H({ acao: 'listar' });
+  const s = l.saldos || {};
+  const contas = [...new Set([...cfg.contas, ...Object.keys(s)])];
+  $('#total').textContent = fmt(Object.values(s).reduce((a, b) => a + b, 0)) + ' MZN';
+  $('#saldos').innerHTML = contas.map(c => `<div class="linha"><span>${esc(c)}</span><b>${fmt(s[c] || 0)}</b></div>`).join('');
+  const [a, m] = mesSel.split('-').map(Number);
+  $('#mes-tit').textContent = MESES[m - 1] + ' ' + a;
+  const r = H({ acao: 'resumo', mes: mesSel });
+  $('#r-ent').textContent = fmt(r.entradas); $('#r-sai').textContent = fmt(r.saidas);
+  $('#r-res').textContent = (r.saldo >= 0 ? '+' : '−') + fmt(Math.abs(r.saldo)) + ' MZN';
+  const max = Math.max(1, ...r.porCategoria.map(c => c.total));
+  $('#r-cat').innerHTML = r.porCategoria.length ? r.porCategoria.map(c => `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(c.categoria)}</span><b style="flex:0 0 auto">${fmt(c.total)}</b></div><div class="barra"><i style="width:${Math.round(c.total / max * 100)}%"></i></div></div>`).join('')
+    : '<div class="vazio peq">Sem saídas aprovadas neste mês</div>';
+  const rec = l.recentes || [];
+  $('#recentes').innerHTML = rec.length ? rec.slice(0, 20).map(x => `<div class="linha"><div><div>${esc(x.descricao || x.categoria || (x.conta + ' → ' + x.conta_destino))}</div>
+    <div class="mut peq">${esc(x.data)} · ${esc(x.tipo === 'transferencia' ? x.conta + ' → ' + x.conta_destino : x.conta + ' · ' + x.categoria)}</div></div>
+    <b class="v ${x.tipo}">${SINAL[x.tipo]} ${fmt(x.valor)}</b></div>`).join('') : '<div class="vazio peq">Sem movimentos ainda</div>';
+}
+function pintar() { pintarInicio(); pintarPendentes(); }
+
+/* ---------- SMS ---------- */
+function resumoImport(r) {
+  if (!r.lidos) return 'O ficheiro está vazio';
+  const p = [r.novos + (r.novos === 1 ? ' movimento novo' : ' movimentos novos')];
+  if (r.repetidos) p.push(r.repetidos + ' já importado(s)');
+  if (r.ignorados) p.push(r.ignorados + ' ignorado(s)');
+  return p.join(' · ');
+}
+function importarFicheiro(inp) {
+  const f = inp.files && inp.files[0]; inp.value = '';
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const r = Importar.tratar(Local, Importar.dividir(rd.result));
+    Ponte.cfg.set({ ultimaImportacao: Date.now() });
+    toast(resumoImport(r)); pintar(); if (r.novos) ir('apr');
+  };
+  rd.onerror = () => toast('Não consegui ler o ficheiro');
+  rd.readAsText(f, 'utf-8');
+}
+function colar() {
+  const t = $('#colado').value;
+  if (!t.trim()) { toast('Cola primeiro o SMS'); return; }
+  const r = Importar.tratar(Local, Importar.dividir(t));
+  if (r.novos) $('#colado').value = '';
+  toast(r.novos || r.repetidos ? resumoImport(r) : 'Não reconheci um SMS de dinheiro'); pintar(); if (r.novos) ir('apr');
+}
+
+/* ---------- definições ---------- */
+const lista = v => v.split(',').map(s => s.trim()).filter(Boolean);
+function abrirDef() {
+  $('#d-saldos').value = Object.entries(Local.contas()).map(([k, v]) => k + '=' + v).join(', ');
+  $('#d-contas').value = cfg.contas.join(', '); $('#d-cs').value = cfg.cs.join(', '); $('#d-ce').value = cfg.ce.join(', ');
+  const u = Ponte.cfg.get().ultimaCopia;
+  $('#ult-copia').textContent = u ? 'Última cópia: ' + new Date(u).toLocaleDateString('pt-PT') : 'Ainda não fizeste nenhuma cópia.';
+  pintarLicenca();
+}
+function guardarDef() {
+  const novo = { contas: lista($('#d-contas').value), cs: lista($('#d-cs').value), ce: lista($('#d-ce').value) };
+  if (!novo.contas.length || !novo.cs.length || !novo.ce.length) { toast('Cada lista precisa de pelo menos um nome'); return; }
+  Object.assign(cfg, novo); Ponte.cfg.set(novo); montarRegisto(); toast('Guardado ✓'); pintar();
+}
+function guardarSaldos() {
+  const o = {};
+  $('#d-saldos').value.split(',').forEach(par => { const [k, v] = par.split('='); if (k && k.trim()) o[k.trim()] = num(v || 0); });
+  Local.definirContas(o); toast('Saldos iniciais guardados ✓'); pintar();
+}
+function descarregar(nome, conteudo, tipo) {
+  const blob = new Blob([conteudo], { type: tipo });
+  const f = typeof File === 'function' ? new File([blob], nome, { type: tipo }) : null;
+  // iPhone: a folha de partilha deixa "Guardar em Ficheiros"; noutros navegadores, descarrega
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function dadosTodos() { try { return JSON.parse(Ponte.af.carregar() || 'null') || { movs: [], contas: {} }; } catch (e) { return { movs: [], contas: {} }; } }
+function exportarCSV() {
+  const movs = dadosTodos().movs.filter(m => m.estado === 'aprovado').sort((a, b) => a.data.localeCompare(b.data));
+  if (!movs.length) { toast('Ainda sem movimentos aprovados'); return; }
+  const c = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const linhas = [['data', 'tipo', 'valor', 'conta', 'conta_destino', 'categoria', 'descricao'].join(';')]
+    .concat(movs.map(m => [m.data, m.tipo, String(m.valor).replace('.', ','), m.conta, m.conta_destino, m.categoria, m.descricao].map(c).join(';')));
+  descarregar('autofluxo-' + hoje() + '.csv', '﻿' + linhas.join('\r\n'), 'text/csv');
+}
+function exportarCopia() {
+  const d = dadosTodos();
+  const copia = { autofluxo: 'copia', v: 1, em: new Date().toISOString(), contas: d.contas,
+    movimentos: d.movs.filter(m => m.estado === 'aprovado').map(m => { const x = Object.assign({}, m); delete x.sms; return x; }),
+    definicoes: { contas: cfg.contas, cs: cfg.cs, ce: cfg.ce } };
+  descarregar('autofluxo-copia-' + hoje() + '.json', JSON.stringify(copia), 'application/json');
+  Ponte.cfg.set({ ultimaCopia: Date.now() }); abrirDef();
+}
+function restaurarCopia(inp) {
+  const f = inp.files && inp.files[0]; inp.value = '';
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const j = JSON.parse(rd.result);
+      if (j.autofluxo !== 'copia') throw new Error('não é uma cópia do AutoFluxo');
+      const r = Local.restaurar({ ok: true, movimentos: j.movimentos || [], contas: j.contas || {} });
+      if (j.definicoes && Array.isArray(j.definicoes.contas)) { Object.assign(cfg, j.definicoes); Ponte.cfg.set(j.definicoes); montarRegisto(); }
+      toast(r.restaurados + ' movimento(s) restaurado(s)'); pintar(); abrirDef();
+    } catch (e) { toast('Ficheiro inválido: ' + e.message); }
+  };
+  rd.readAsText(f, 'utf-8');
+}
+function apagar() {
+  if (!confirm('Apagar todos os movimentos e saldos deste iPhone? Faz antes uma cópia de segurança. A licença fica.')) return;
+  Ponte.apagarDados(); Local._reset(); toast('Dados apagados'); pintar(); abrirDef();
+}
+
+/* ---------- navegação ---------- */
+function ir(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  if (v === 'def') abrirDef();
+  if (v === 'ini' || v === 'apr') pintar();
+  scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) verLicenca(); });
+
+/* ---------- arranque ---------- */
+$('#versao').textContent = VERSAO;
+montarRegisto(); pintar(); pintarLicenca(); verLicenca(); Ponte.persistir();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

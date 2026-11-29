@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoFluxo no iPhone — guia</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+code,kbd{background:var(--card);border:1px solid var(--linha);border-radius:6px;padding:1px 6px;font-size:.92em}
+.versao{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--ac);color:var(--on);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="faixa"></div>
+<main>
+  <header class="topo"><div class="marca">Auto<span>Fluxo</span> · iPhone</div><nav><a href="./">Abrir a app</a></nav></header>
+  <h1>AutoFluxo no iPhone</h1>
+  <p class="mut">O iPhone não deixa nenhuma app ler os SMS. Por isso usamos os <b>Atalhos</b> (já vêm no iPhone): cada SMS de dinheiro fica guardado num ficheiro, e o AutoFluxo lê esse ficheiro <b>aqui no teu iPhone</b>. Nada é enviado à Fixer.</p>
+  <div class="aviso"><b>Como funciona em cada iOS</b><br>
+    iOS 17 ou mais recente: os SMS guardam-se sozinhos.<br>
+    iOS 15 e 16: quando chega o SMS aparece um aviso dos Atalhos; <b>tocas no aviso</b> e o SMS fica guardado.<br>
+    Vê a tua versão em Definições → Geral → Informações → Versão do iOS.</div>
+
+  <h2>1. Pôr o AutoFluxo no ecrã principal</h2>
+  <ol class="passos">
+    <li><h3>Abre o link no Safari</h3><p>Tem de ser o Safari (não o Chrome).</p></li>
+    <li><h3>Partilhar → “Adicionar ao ecrã principal”</h3><p>O ícone do AutoFluxo aparece com as outras apps. Abre sempre por esse ícone: os teus dados ficam guardados nele.</p></li>
+  </ol>
+
+  <h2>2. Criar o ficheiro dos SMS (só uma vez)</h2>
+  <ol class="passos">
+    <li><h3>Atalhos → separador “Atalhos” → <kbd>+</kbd></h3><p>Dá o nome <code>Criar ficheiro AutoFluxo</code>.</p></li>
+    <li><h3>Acção “Texto”</h3><p>Escreve <code>AutoFluxo</code>.</p></li>
+    <li><h3>Acção “Guardar ficheiro”</h3><p>Desliga “Perguntar onde guardar”. Em caminho escreve <code>autofluxo.txt</code>.</p></li>
+    <li><h3>Toca em ▶ para correr uma vez</h3><p>O ficheiro fica em Ficheiros → iCloud Drive → Atalhos. (No iOS 15 a acção “Anexar” não cria o ficheiro sozinha; por isso este passo é preciso.)</p></li>
+  </ol>
+
+  <h2>3. A automação que guarda cada SMS</h2>
+  <ol class="passos">
+    <li><h3>Atalhos → “Automação” → “Criar automação pessoal” → “Mensagem”</h3><p>Em “A mensagem contém” escreve <code>M-Pesa</code>. Seguinte.</p></li>
+    <li><h3>Acção “Texto”</h3><p>Escreve <code>###</code>, um espaço, e escolhe a variável <b>Data actual</b>. Muda de linha e escolhe a variável <b>Entrada do atalho</b>.</p></li>
+    <li><h3>Acção “Anexar ao ficheiro”</h3><p>Caminho <code>autofluxo.txt</code>, com “Criar nova linha” ligado.</p></li>
+    <li><h3>Concluir</h3>
+      <p><span class="versao">iOS 17+</span> escolhe “Executar imediatamente” e desliga “Notificar ao executar”.</p>
+      <p><span class="versao">iOS 15–16</span> desliga “Perguntar antes de executar” se aparecer. Quando chegar um SMS, toca no aviso dos Atalhos.</p></li>
+    <li><h3>Repete para as outras carteiras</h3><p>Uma automação para <code>e-Mola</code> e outra com o nome do teu banco (ex.: <code>BCI</code>, <code>Millennium</code>, <code>Absa</code>).</p></li>
+  </ol>
+
+  <h2>4. Ler os SMS no AutoFluxo</h2>
+  <ol class="passos">
+    <li><h3>Abre o AutoFluxo → separador “SMS” → “Importar ficheiro de SMS”</h3><p>Escolhe Procurar → iCloud Drive → Atalhos → <code>autofluxo.txt</code>.</p></li>
+    <li><h3>Vai a “Aprovar”</h3><p>Confirma cada movimento (valor, conta e categoria já vêm preenchidos). Podes importar o mesmo ficheiro sempre: os SMS antigos não se repetem.</p></li>
+  </ol>
+  <p class="mut pequeno">Sem atalho? Na app Mensagens toca e mantém o SMS → Copiar, e no AutoFluxo usa “Colar SMS”.</p>
+
+  <h2>Cópia de segurança</h2>
+  <p>Os dados vivem só neste iPhone. Uma vez por semana: Definições → <b>Guardar cópia de segurança</b> → Guardar em Ficheiros. Num iPhone novo usas “Restaurar cópia de segurança”.</p>
+
+  <h2>Licença</h2>
+  <p>Tens 14 dias de teste. Depois: Definições → Licença → “Enviar o meu ID” para a Fixer, pagas por M-Pesa e colas o código que receberes. Se apagares o AutoFluxo do ecrã principal ou os dados do Safari, o ID muda: pede um código novo à Fixer.</p>
+  <p class="mut pequeno" style="margin-top:28px">Fixer Solutions Technologies · Maputo</p>
+</main>
+</body>
+</html>
