@@ -11,7 +11,7 @@ var Partilha = (function () {
   function meuLink() { var c = meuCodigo(); return c ? base + '?ref=' + c : base; }
   function texto() {
     return 'Uso o AutoFluxo: organiza o dinheiro a partir dos SMS do M-Pesa, e-Mola e banco. ' +
-           '500 MT, pagamento único, e se não gostares em 14 dias devolvem. Vê aqui: ' + meuLink();
+           'Android e iPhone, 14 dias grátis, Fundador 500 MT por um ano (só 100 vagas). Vê aqui: ' + meuLink();
   }
   function porWhatsApp() { location.href = 'https://wa.me/?text=' + encodeURIComponent(texto()); }
 

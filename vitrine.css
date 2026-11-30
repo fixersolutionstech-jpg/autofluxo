@@ -1,0 +1,184 @@
+/* AutoFluxo — vitrine da página de compra (index.html): fundo vivo, bordas modernas, cores alternadas, animações suaves.
+   O fundo de ícones (fundo.svg / fundo-escuro.svg) é gerado por ferramentas/gerar_fundo_site.py. */
+:root{ --az:#1d6fb8; --azbg:#e3effb; --vm:#c0392b; --vmbg:#fde8e5; --ou:#b7791f; --oubg:#fff4d6; --vdbg:#dcf5ec;
+       --sombra:0 10px 30px -18px rgba(7,59,51,.45); --raio:18px; }
+@media (prefers-color-scheme:dark){
+  :root{ --az:#7cb8f5; --azbg:#0f2a44; --vm:#fda4af; --vmbg:#3a1418; --ou:#fcd34d; --oubg:#2e2608; --vdbg:#0d3a31;
+         --sombra:0 10px 30px -16px rgba(0,0,0,.8); }
+}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* Fundo de ícones a deslizar devagar */
+body.com-fundo{background-image:url(fundo.svg);background-size:270px 290px;animation:deriva 90s linear infinite}
+@media (prefers-color-scheme:dark){body.com-fundo{background-image:url(fundo-escuro.svg)}}
+@keyframes deriva{to{background-position:270px 290px}}
+.faixa{background-size:200% 100%;animation:faixa 14s linear infinite}
+@keyframes faixa{to{background-position:200% 0}}
+
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px}
+nav a{margin-left:0;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;background:var(--ac);transition:right .25s}
+nav a:hover::after{right:0}
+.marca{display:flex;align-items:center;gap:8px}
+.marca .logo{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;font-size:1.05rem;
+      background:linear-gradient(135deg,#0b7d66,#0e9f80 55%,#b7791f);box-shadow:0 4px 12px -4px var(--ac)}
+.marca b{font-weight:800}
+.logo{animation:gira 8s ease-in-out infinite}
+@keyframes gira{0%,80%{transform:rotate(0)}90%,100%{transform:rotate(360deg)}}
+.centro{text-align:center}
+.com-fundo main a:not(.btn):not(.plataforma):not(.contacto){color:var(--ac);font-weight:600}
+.com-fundo nav a{font-weight:400!important;color:var(--mut)!important}
+
+/* Topo: texto + demonstração SMS → movimento */
+.heroi{display:grid;gap:18px;align-items:center;margin-bottom:8px}
+@media (min-width:640px){.heroi{grid-template-columns:1.15fr 1fr}}
+.heroi h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--az));-webkit-background-clip:text;background-clip:text;color:transparent}
+.demo{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+      border:1px solid var(--linha);border-radius:var(--raio);padding:14px;box-shadow:var(--sombra)}
+.demo-sms{background:var(--page);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:.86rem;color:var(--mut);
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-seta{text-align:center;color:var(--ac);font-weight:800;margin:6px 0}
+.demo-mov{display:flex;align-items:center;gap:10px;border:1px solid var(--linha);border-left:4px solid var(--ac);border-radius:12px;padding:10px 12px;background:var(--card)}
+.demo-mov small{display:block;color:var(--mut);font-size:.8rem}
+.demo-mov b{margin-left:auto;font-variant-numeric:tabular-nums}
+.demo-mov b.sai{color:var(--vm)} .demo-mov b.entra{color:var(--in)}
+.demo-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--vdbg);font-size:1.1rem}
+.demo.vivo .demo-sms{animation:entra .5s ease both}
+.demo.vivo .demo-seta{animation:desce .9s ease .35s both}
+.demo.vivo .demo-mov{animation:sobe .55s cubic-bezier(.2,.9,.3,1.3) .7s both}
+@keyframes entra{from{opacity:0;transform:translateX(-14px)}}
+@keyframes desce{0%{opacity:0;transform:translateY(-6px)}60%{opacity:1;transform:translateY(3px)}100%{transform:none}}
+@keyframes sobe{from{opacity:0;transform:translateY(10px) scale(.97)}}
+
+/* Etiquetas de despesas, com cores alternadas */
+.gastos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.gastos span{border-radius:999px;padding:5px 12px;font-size:.88rem;font-weight:700;border:1px solid;animation:flutua 5s ease-in-out infinite}
+.gastos span:nth-child(4n+1){background:var(--oubg);color:var(--ou)}
+.gastos span:nth-child(4n+2){background:var(--vdbg);color:var(--ac)}
+.gastos span:nth-child(4n+3){background:var(--azbg);color:var(--az)}
+.gastos span:nth-child(4n+4){background:var(--vmbg);color:var(--vm)}
+.gastos span:nth-child(2n){animation-delay:-2.5s}
+.gastos span:nth-child(3n){animation-delay:-1.2s}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* Botões de plataforma */
+.plataformas{display:grid;gap:10px;margin:16px 0 8px}
+@media (min-width:560px){.plataformas{grid-template-columns:1fr 1fr}}
+.plataforma{display:flex;align-items:center;gap:12px;min-height:62px;color:#fff;border-radius:16px;padding:12px 16px;text-decoration:none;
+            background:linear-gradient(135deg,#0b7d66,#0e9f80);box-shadow:0 8px 20px -12px #0b7d66;transition:transform .2s,box-shadow .2s}
+.plataforma.ios{background:linear-gradient(135deg,#0f3d36,#1d6fb8)}
+.plataforma:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px var(--ac)}
+.plataforma .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);font-size:1.25rem}
+.plataforma strong{display:block;font-size:1.05rem}
+.plataforma small{display:block;opacity:.88}
+.plataforma:focus-visible{outline:3px solid var(--tr);outline-offset:2px}
+
+/* Faixa de confiança */
+.confianca{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 6px}
+@media (min-width:640px){.confianca{grid-template-columns:repeat(4,1fr)}}
+.confianca div{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--linha);
+               border-radius:12px;padding:10px;font-size:.85rem;font-weight:600}
+.confianca span{font-size:1.1rem}
+
+/* Títulos com traço de cor alternada */
+.titulo-sec{position:relative;padding-bottom:8px}
+.titulo-sec::after{content:"";position:absolute;left:0;bottom:0;width:42px;height:4px;border-radius:4px;background:var(--ac)}
+.titulo-sec:nth-of-type(4n+2)::after{background:var(--ou)}
+.titulo-sec:nth-of-type(4n+3)::after{background:var(--az)}
+.titulo-sec:nth-of-type(4n+4)::after{background:var(--vm)}
+
+/* Preços: borda animada no Fundador */
+.precos{display:grid;gap:14px;margin:14px 0 8px}
+@media (min-width:560px){.precos{grid-template-columns:1fr 1fr}}
+.preco{position:relative;background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:24px 18px 18px;
+       display:flex;flex-direction:column;box-shadow:var(--sombra);transition:transform .2s}
+.preco:hover{transform:translateY(-3px)}
+.preco h3{margin:0 0 2px;font-size:.95rem;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.preco .valor{font-size:2.7rem;font-weight:800;line-height:1.1;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.preco .valor small{font-size:1rem;font-weight:600;color:var(--mut)}
+.preco .btn{margin-top:auto}
+.preco.fundador{border:2px solid transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+             conic-gradient(from var(--ang),var(--ac),var(--ou),var(--az),var(--ac)) border-box;
+  animation:roda 6s linear infinite}
+@keyframes roda{to{--ang:360deg}}
+.preco.fundador .valor{color:var(--ac)}
+.fita{position:absolute;top:-13px;left:16px;display:inline-flex;align-items:center;gap:6px;background:var(--vm);color:#fff;
+      font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 11px;box-shadow:0 4px 10px -4px var(--vm)}
+@media (prefers-color-scheme:dark){.fita{color:#3a1418}}
+.pulso{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulso 1.6s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 7px transparent}}
+
+/* Botão com brilho a passar */
+.btn{transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.brilho{position:relative;overflow:hidden}
+.brilho::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+               background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:brilho 4s ease-in-out infinite}
+@keyframes brilho{0%,60%{left:-60%}100%{left:130%}}
+
+/* Painel de pagamento */
+#pagar{border-radius:var(--raio);box-shadow:var(--sombra)}
+fieldset.planos{border:0;padding:0;margin:0 0 12px}
+fieldset.planos legend{font-weight:700;margin-bottom:6px}
+label.plano{display:flex;align-items:center;gap:10px;font-weight:400;margin:6px 0;padding:10px 12px;border:1px solid var(--linha);
+            border-radius:12px;background:var(--page);cursor:pointer;transition:border-color .2s,background .2s}
+label.plano input{width:auto;min-height:0;accent-color:var(--ac)}
+label.plano:has(input:checked){border:2px solid var(--ac);background:var(--vdbg)}
+
+/* Bloco de identidade com gradiente */
+.identidade{background:linear-gradient(135deg,#0b7d66,#0e9f80 60%,#1d6fb8);color:#fff;border-radius:var(--raio);box-shadow:var(--sombra);position:relative;overflow:hidden}
+.identidade::before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+
+/* O que ganhas: cartões com cor alternada */
+.ganhos{display:grid;gap:12px;margin:12px 0}
+@media (min-width:560px){.ganhos{grid-template-columns:1fr 1fr}}
+.ganho{background:var(--card);border:1px solid var(--linha);border-top:4px solid var(--ac);border-radius:var(--raio);padding:16px;box-shadow:var(--sombra);transition:transform .2s}
+.ganho:hover{transform:translateY(-3px)}
+.ganho h3{margin:8px 0 4px;font-size:1.02rem}
+.ganho p{margin:0;color:var(--mut);font-size:.94rem}
+.g-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:1.2rem}
+.ganho.c1{border-top-color:var(--ac)} .ganho.c1 .g-ic{background:var(--vdbg)}
+.ganho.c2{border-top-color:var(--az)} .ganho.c2 .g-ic{background:var(--azbg)}
+.ganho.c3{border-top-color:var(--ou)} .ganho.c3 .g-ic{background:var(--oubg)}
+.ganho.c4{border-top-color:var(--vm)} .ganho.c4 .g-ic{background:var(--vmbg)}
+
+/* Cartões gerais desta página: mais arredondados e com sombra */
+.com-fundo .cartao{border-radius:var(--raio);box-shadow:var(--sombra)}
+.com-fundo .contacto{border-radius:14px;transition:transform .2s,border-color .2s}
+.com-fundo .contacto:hover{transform:translateY(-2px)}
+.para-quem .selo{transition:background .2s,color .2s}
+.para-quem .selo:hover{background:var(--ac);color:var(--on)}
+
+/* Aparecer ao rolar */
+.escondido{opacity:0;transform:translateY(18px)}
+.visto{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Ícones de linha (sprite SVG no topo do index.html), em vez de emojis */
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.marca .logo svg.i{width:18px;height:18px;stroke-width:2.2}
+.gastos span{display:inline-flex;align-items:center;gap:6px}
+.gastos svg.i{width:1em;height:1em;stroke-width:2}
+.plataforma .ic svg.i{width:22px;height:22px}
+.confianca svg.i{width:20px;height:20px;color:var(--ac)}
+.confianca div:nth-child(2) svg.i{color:var(--az)}
+.confianca div:nth-child(3) svg.i{color:var(--ou)}
+.confianca div:nth-child(4) svg.i{color:var(--vm)}
+.g-ic svg.i{width:22px;height:22px}
+.ganho.c1 .g-ic{color:var(--ac)} .ganho.c2 .g-ic{color:var(--az)} .ganho.c3 .g-ic{color:var(--ou)} .ganho.c4 .g-ic{color:var(--vm)}
+.demo-ic{color:var(--ac)}
+.demo-ic svg.i{width:20px;height:20px}
+.garantia .icone svg.i{width:28px;height:28px;color:var(--ac)}
+.contacto .ic{color:var(--ac)}
+
+/* Nota curta de afiliados (regras na página afiliados.html) */
+.nota-af{display:flex;align-items:center;gap:12px;margin:28px 0 8px;padding:12px 14px;border:1px dashed var(--ac);border-radius:14px;
+         background:color-mix(in srgb,var(--card) 85%,transparent)}
+.nota-af p{margin:0;font-size:.92rem;flex:1}
+.nota-af .g-ic{background:var(--vdbg);color:var(--ac);width:38px;height:38px}
+.nota-af .btn{flex:none}
