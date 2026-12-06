@@ -17,15 +17,21 @@ const Local = (() => {
     try { st = JSON.parse(AF.carregar() || 'null'); } catch (e) { st = null; }
     if (!st || !Array.isArray(st.movs)) st = { v: 1, movs: [], contas: CONTAS_PADRAO() };
     if (!st.contas) st.contas = CONTAS_PADRAO();
+    if (!Array.isArray(st.regrasAuto)) st.regrasAuto = [];
+    if (st.autoAprovar === undefined) st.autoAprovar = true;
     return st;
   }
   function gravar() { AF.guardar(JSON.stringify(st)); }
   const achar = id => estado().movs.find(m => m.id === String(id));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
+  const AUTO = 'auto', DESFEITO = 'desfeito';
+  /** Licença: sem ela os SMS entram, mas nada é aprovado sozinho (a interface troca esta função). */
+  let podeAprovar = () => true;
+
   /** Só o necessário vai para a Sheet: nunca o texto do SMS. */
-  function paraSheet(m) {
-    return { acao: 'registar', mov: { id: m.id, data: m.data, tipo: m.tipo, valor: m.valor, conta: m.conta,
+  function paraSheet(m, jaNaSheet) {
+    return { acao: jaNaSheet ? 'aprovar' : 'registar', id: m.id, mov: { id: m.id, data: m.data, tipo: m.tipo, valor: m.valor, conta: m.conta,
       conta_destino: m.conta_destino, categoria: m.categoria, descricao: m.descricao } };
   }
   function enfileirar(corpo) { try { AF.enfileirar(JSON.stringify(corpo)); } catch (e) { /* sem ponte: ignora */ } }
@@ -52,8 +58,101 @@ const Local = (() => {
     r.estado = estadoMov;
     r.actualizado_em = agora();
     gravar();
-    if (estadoMov === 'aprovado') enfileirar(paraSheet(r));
+    if (estadoMov === 'aprovado') enfileirar(paraSheet(r, r.origem === DESFEITO));
     return { ok: true, id: r.id };
+  }
+
+  /* ---------- Automatizador: regras SE/ENTÃO do utilizador (igual a nucleo/Automatizador.kt) ---------- */
+  const normal = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  function validarRegra(r) {
+    if (!r || !String(r.nome || '').trim()) return 'Dá um nome à regra';
+    if (!(Number(r.max) > 0)) return 'Indica o valor máximo (acima dele a app pergunta sempre)';
+    if (Number(r.min) < 0 || Number(r.min) > Number(r.max)) return 'O valor mínimo tem de ser menor que o máximo';
+    if (r.tipo && !['entrada', 'saida', 'transferencia'].includes(r.tipo)) return 'Tipo inválido';
+    if (!r.conta && !String(r.contem || '').trim()) return 'Escolhe uma conta ou o texto que o SMS tem de conter';
+    return null;
+  }
+  function encaixa(r, m) {
+    if (r.activa === false || validarRegra(r)) return false;
+    if (r.conta && String(r.conta).toLowerCase() !== String(m.conta).toLowerCase()) return false;
+    if (r.tipo && r.tipo !== m.tipo) return false;
+    if (m.valor < (Number(r.min) || 0) || m.valor > Number(r.max)) return false;
+    if (String(r.contem || '').trim() && !normal(m.sms + ' ' + m.descricao).includes(normal(r.contem))) return false;
+    return true;
+  }
+  function regraPara(m) {
+    const s = estado();
+    if (!s.autoAprovar || m.estado !== 'pendente' || !m.sms || !(m.valor > 0)) return null;
+    if (!m.descricao || m.descricao === 'SMS por classificar') return null; // não reconhecido: nunca automático
+    return s.regrasAuto.find(r => encaixa(r, m)) || null;
+  }
+  function autoAprovar(id) {
+    if (!podeAprovar()) return false;
+    const m = achar(id); if (!m) return false;
+    const r = regraPara(m); if (!r) return false;
+    if (m.tipo === 'transferencia') { if (r.destino) m.conta_destino = r.destino; m.categoria = ''; }
+    else if (r.categoria) m.categoria = r.categoria;
+    const jaNaSheet = m.origem === DESFEITO;
+    m.estado = 'aprovado'; m.origem = AUTO; m.actualizado_em = agora();
+    gravar(); enfileirar(paraSheet(m, jaNaSheet));
+    return true;
+  }
+  function guardarRegra(r) {
+    const e = validarRegra(r); if (e) return { ok: false, erro: e };
+    const s = estado();
+    const nova = Object.assign({ conta: '', tipo: '', contem: '', min: 0, categoria: '', destino: '', activa: true }, r,
+      { id: r.id || uid(), nome: String(r.nome).trim(), min: Number(r.min) || 0, max: Number(r.max) });
+    const i = s.regrasAuto.findIndex(x => x.id === nova.id);
+    if (i >= 0) s.regrasAuto[i] = nova;
+    else { if (s.regrasAuto.length >= 50) return { ok: false, erro: 'Máximo de 50 regras' }; s.regrasAuto.push(nova); }
+    gravar();
+    return { ok: true, id: nova.id };
+  }
+  const aplicarAosPendentes = () => estado().movs.filter(m => m.estado === 'pendente').map(m => m.id).filter(autoAprovar).length;
+
+  /* ---------- desfazer / refazer ---------- */
+  function desfazer(id) {
+    const m = achar(id);
+    if (!m) return { ok: false, erro: 'movimento não encontrado' };
+    if (m.estado !== 'aprovado') return { ok: false, erro: 'só se desfaz o que está aprovado' };
+    const antes = Object.assign({}, m);
+    const removido = !m.sms;
+    if (removido) estado().movs.splice(estado().movs.indexOf(m), 1);
+    else { m.estado = 'pendente'; m.origem = DESFEITO; m.actualizado_em = agora(); }
+    gravar();
+    enfileirar({ acao: 'rejeitar', id: m.id });
+    return { ok: true, id: m.id, desfeito: { antes, removido } };
+  }
+  function refazer(d) {
+    if (!d || !d.antes) return { ok: false, erro: 'nada para refazer' };
+    let m = achar(d.antes.id);
+    if (d.removido) {
+      if (m) return { ok: false, erro: 'já existe' };
+      m = Object.assign({}, d.antes); estado().movs.push(m);
+    } else {
+      if (!m || m.estado !== 'pendente') return { ok: false, erro: 'já foi tratado' };
+      ['tipo', 'valor', 'conta', 'conta_destino', 'categoria', 'descricao', 'data', 'origem'].forEach(k => { m[k] = d.antes[k]; });
+      m.estado = 'aprovado';
+    }
+    m.actualizado_em = agora();
+    gravar(); enfileirar(paraSheet(m, true));
+    return { ok: true, id: m.id };
+  }
+
+  /* ---------- repor dados (a licença não está aqui; devolve a cópia de antes) ---------- */
+  function repor(tudo) {
+    const copia = JSON.stringify(estado());
+    if (tudo) st = { v: 1, movs: [], contas: CONTAS_PADRAO(), regrasAuto: [], autoAprovar: true };
+    else st.movs = [];
+    gravar();
+    return { ok: true, copia };
+  }
+  function voltarCopia(json) {
+    let j = null;
+    try { j = JSON.parse(json); } catch (e) { j = null; }
+    if (!j || !Array.isArray(j.movs)) return { ok: false, erro: 'cópia inválida' };
+    st = j; estado(); gravar();
+    return { ok: true, movimentos: st.movs.length };
   }
 
   function sms(texto, remetente, ts) {
@@ -63,8 +162,10 @@ const Local = (() => {
       const p = planoSms_(estado().movs, texto, remetente);
       if (p.ignorado) return { ok: true, ignorado: true, id: p.id, resumo: p.resumo };
       const regs = p.registar.map(m => registar(m, 'sms', 'pendente'));
-      if (p.confirma) return { ok: true, id: p.id, resumo: p.resumo };
+      const automaticos = regs.filter(r => !r.duplicado).filter(r => autoAprovar(r.id)).length;
+      if (p.confirma) return { ok: true, id: p.id, resumo: p.resumo, automaticos };
       const r = regs[0];
+      r.automaticos = automaticos;
       r.resumo = p.resumo;
       if (p.taxa > 0 && !r.duplicado) r.taxa = p.taxa;
       return r;
@@ -75,7 +176,9 @@ const Local = (() => {
     const s = estado(), rows = s.movs;
     const recentes = rows.filter(r => r.estado === 'aprovado')
       .sort((a, b) => (b.data + b.criado_em).localeCompare(a.data + a.criado_em)).slice(0, 40);
-    return { ok: true, pendentes: rows.filter(r => r.estado === 'pendente'), saldos: saldosDe_(s.contas, rows), saldos_em: agora(), recentes };
+    const automaticos = rows.filter(r => r.estado === 'aprovado' && r.origem === AUTO)
+      .sort((a, b) => b.actualizado_em.localeCompare(a.actualizado_em)).slice(0, 50);
+    return { ok: true, pendentes: rows.filter(r => r.estado === 'pendente'), saldos: saldosDe_(s.contas, rows), saldos_em: agora(), recentes, automaticos };
   }
 
   /** Saldos iniciais: "Caixa=100, M-Pesa=50". Também seguem para a Sheet (restauro). */
@@ -124,10 +227,19 @@ const Local = (() => {
       case 'aprovar': return actualizar(b.id, b.mov || {}, 'aprovado');
       case 'rejeitar': return actualizar(b.id, {}, 'rejeitado');
       case 'sms': return sms(b.texto || '', b.remetente || '', b.ts);
+      case 'desfazer': return desfazer(b.id);
+      case 'refazer': return refazer(b.desfeito);
+      case 'regras': return { ok: true, regras: estado().regrasAuto, autoAprovar: estado().autoAprovar };
+      case 'regra_guardar': { const r = guardarRegra(b.regra || {}); if (r.ok) r.aprovados = aplicarAosPendentes(); return r; }
+      case 'regra_apagar': { const s = estado(); s.regrasAuto = s.regrasAuto.filter(r => r.id !== b.id); gravar(); return { ok: true }; }
+      case 'auto': estado().autoAprovar = !!b.ligado; gravar(); return { ok: true };
+      case 'repor': return repor(!!b.tudo);
+      case 'voltar_copia': return voltarCopia(b.copia);
       default: return { ok: false, erro: 'acção desconhecida' };
     }
   }
 
-  return { handle, ingerir, definirContas, restaurar, contas: () => estado().contas, _reset: () => { st = null; } };
+  return { handle, ingerir, definirContas, restaurar, validarRegra, contas: () => estado().contas, _reset: () => { st = null; },
+    set podeAprovar(f) { podeAprovar = f; } };
 })();
 if (typeof module !== 'undefined') module.exports = Local;

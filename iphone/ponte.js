@@ -45,7 +45,10 @@ const Ponte = (() => {
   /** Apagar tudo (Definições → Apagar dados deste telemóvel). O ID e a licença ficam. */
   function apagarDados() { escrever('dados', ''); }
 
-  return { af, cfg, licenca, persistir, apagarDados, _ler: ler };
+  /** Cópia de antes de "Repor dados" (só a última; para Desfazer/Recuperar). */
+  const copiaRepor = { get: () => ler('copia_repor') || '', set: j => escrever('copia_repor', j) };
+
+  return { af, cfg, licenca, persistir, apagarDados, copiaRepor, _ler: ler };
 })();
 if (typeof window !== 'undefined' && !window.AF) window.AF = Ponte.af;
 if (typeof module !== 'undefined') module.exports = Ponte;

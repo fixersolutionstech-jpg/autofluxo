@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04201c">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#031a17" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AutoFluxo">
@@ -12,75 +13,128 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+/* AutoFluxo Web 2.5 — aparência iOS (listas agrupadas, título grande, separadores) com a pele Pro no modo escuro.
+   Segue o modo claro/escuro do iPhone. */
 :root{
-  --page:#dff6f0; --card:#ffffff; --card2:#eefaf6; --tx:#073b33; --mut:#3a665d; --ac:#0b7d66; --on:#ffffff;
-  --in:#0b7a57; --out:#b4233c; --tr:#8a5a00; --trbg:#fff4d6; --linha:#c4e6dc; --nav:#ffffffee;
+  --page:#f2f2f7; --card:#ffffff; --card2:rgba(118,118,128,.12); --tx:#0b1f1c; --mut:rgba(60,60,67,.62); --ac:#0b7d66; --on:#ffffff;
+  --acbg:rgba(11,125,102,.12); --in:#1a8a5a; --out:#d70015; --outbg:rgba(215,0,21,.1); --tr:#b25e00; --trbg:#fff4d6;
+  --linha:rgba(60,60,67,.16); --nav:rgba(249,249,249,.88); --sombra:0 1px 0 rgba(0,0,0,.02);
+  --fundo:none; --vidro:var(--card);
 }
 @media (prefers-color-scheme:dark){
-  :root{ --page:#04201c; --card:#0a2e28; --card2:#0e3830; --tx:#eafaf5; --mut:#a6d8cc; --ac:#5eead4; --on:#022c22;
-         --in:#6ee7b7; --out:#fda4af; --tr:#fcd34d; --trbg:#2e2608; --linha:#1d4a41; --nav:#04201cee; }
+  :root{ --page:#031a17; --card:rgba(4,36,31,.55); --card2:rgba(255,255,255,.08); --tx:#effff9; --mut:rgba(214,245,236,.66); --ac:#2fe0b8; --on:#022c22;
+    --acbg:rgba(47,224,184,.16); --in:#a3f07a; --out:#ff9a8b; --outbg:rgba(251,113,133,.16); --tr:#fde68a; --trbg:rgba(251,191,36,.14);
+    --linha:rgba(255,255,255,.12); --nav:rgba(3,26,23,.72); --sombra:0 22px 44px -28px rgba(0,16,12,.9);
+    --fundo:radial-gradient(120% 60% at 0% 0%,rgba(47,224,184,.18),transparent 60%),radial-gradient(90% 50% at 100% 30%,rgba(25,184,196,.14),transparent 60%);
+    --vidro:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(4,36,31,.5); }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--tx);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
-  padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto}
-.faixa{height:6px;margin:0 -16px;background:repeating-linear-gradient(90deg,var(--ac) 0 18px,var(--tr) 18px 26px,var(--out) 26px 32px,var(--ac) 32px 50px)}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
-header h1{font-size:20px;margin:0;font-weight:800}
-header h1 span{color:var(--ac)}
-#estado-lic{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--card);border:1px solid var(--linha)}
-.view{display:none}.view.on{display:block}
-.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin:12px 0}
-.card.aviso{background:var(--trbg);border-color:var(--tr)}
-.card.mal{border-color:var(--out)}
-h2{font-size:15px;margin:0 0 8px}
-label.l{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.7px;font-weight:600}
-.mut{color:var(--mut)}.peq{font-size:13px}
-.total{font:800 32px/1.2 ui-monospace,"SF Mono",Menlo,monospace;margin:2px 0}
-.linha{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--linha)}
+html{-webkit-text-size-adjust:100%;background:var(--page)}
+body{margin:0 auto;background:var(--fundo),var(--page);background-attachment:fixed;color:var(--tx);
+  font:17px/1.42 -apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.2px;
+  padding:env(safe-area-inset-top) 16px calc(96px + env(safe-area-inset-bottom));max-width:620px;min-height:100vh}
+.faixa{display:none}
+header{display:flex;align-items:flex-end;justify-content:space-between;padding:18px 4px 4px;gap:10px}
+header small{display:block;font-size:13px;font-weight:600;color:var(--ac);text-transform:uppercase;letter-spacing:.6px}
+header h1{font:800 34px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;margin:0;letter-spacing:.2px}
+#estado-lic{font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;background:var(--card2);margin-bottom:6px;white-space:nowrap}
+.view{display:none}.view.on{display:block;animation:entra .25s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--vidro);border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:var(--sombra)}
+@media (prefers-color-scheme:dark){.card{border:1px solid var(--linha);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}}
+.card.aviso{background:var(--trbg)}
+.card.mal{box-shadow:inset 0 0 0 1.5px var(--out)}
+h2{font-size:17px;margin:0 0 6px;font-weight:700}
+label.l{display:block;font-size:13px;color:var(--mut);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.3px;font-weight:500}
+.mut{color:var(--mut)}.peq{font-size:14px}
+.total{font:700 34px/1.15 -apple-system,"SF Pro Display",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0;letter-spacing:-.5px}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:.5px solid var(--linha)}
 .linha:last-child{border:0}
-.linha b{font-family:ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap}
+.linha b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.linha.toque{cursor:pointer}.linha.toque:active{opacity:.6}
 .v.entrada{color:var(--in)}.v.saida{color:var(--out)}.v.transferencia{color:var(--tr)}
-.seg{display:flex;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
-.seg button{flex:1;border:0;background:none;color:var(--mut);padding:10px 4px;border-radius:9px;font:600 14px inherit;font-family:inherit}
-.seg button.on[data-v=saida]{background:var(--out);color:#fff}
-.seg button.on[data-v=entrada]{background:var(--in);color:#fff}
-.seg button.on[data-v=transferencia]{background:var(--tr);color:#fff}
-.valor{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--linha);padding:4px 0}
-.valor input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:700 34px ui-monospace,Menlo,monospace;outline:none}
+.seg{display:flex;background:var(--card2);border-radius:9px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--tx);padding:7px 4px;border-radius:7px;font-weight:600;font-size:14px;font-family:inherit}
+.seg button.on{background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){.seg button.on{background:rgba(255,255,255,.16)}}
+.seg button.on[data-v=saida]{color:var(--out)}.seg button.on[data-v=entrada]{color:var(--in)}.seg button.on[data-v=transferencia]{color:var(--tr)}
+.valor{display:flex;align-items:baseline;gap:8px;border-bottom:.5px solid var(--linha);padding:4px 0}
+.valor input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:700 34px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1px solid var(--linha);background:var(--card2);color:var(--tx);padding:8px 12px;border-radius:999px;font:500 14px inherit;font-family:inherit}
-.chips button.on{border-color:var(--ac);background:var(--ac);color:var(--on)}
-input.t,textarea.t{width:100%;background:var(--card2);border:1px solid var(--linha);color:var(--tx);border-radius:12px;padding:12px;font:16px inherit;font-family:inherit;outline:none}
+.chips button{border:0;background:var(--card2);color:var(--tx);padding:7px 13px;border-radius:999px;font-weight:500;font-size:15px;font-family:inherit}
+.chips button.on{background:var(--ac);color:var(--on)}
+input.t,textarea.t{width:100%;background:var(--card2);border:0;color:var(--tx);border-radius:10px;padding:11px 12px;font-size:17px;font-family:inherit;outline:none}
 textarea.t{min-height:120px;resize:vertical}
-input.t:focus,textarea.t:focus{border-color:var(--ac)}
+input.t:focus,textarea.t:focus{box-shadow:0 0 0 2px var(--ac)}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.btn{display:block;width:100%;border:0;border-radius:14px;min-height:50px;padding:14px;font:700 16px inherit;font-family:inherit;margin-top:14px;background:var(--ac);color:var(--on);text-align:center;text-decoration:none}
-.btn.sec{background:transparent;color:var(--ac);border:2px solid var(--ac)}
-.btn.neg{background:transparent;color:var(--out);border:2px solid var(--out)}
-.btn:disabled{opacity:.5}
-.sms{font-size:12px;color:var(--mut);background:var(--card2);border-radius:10px;padding:10px;margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
-.pend{border-left:5px solid var(--tr)}
+.btn{display:block;width:100%;border:0;border-radius:12px;min-height:50px;padding:14px;font-weight:600;font-size:17px;font-family:inherit;margin-top:14px;background:var(--ac);color:var(--on);text-align:center;text-decoration:none}
+.btn:active{opacity:.7}
+.btn.sec{background:var(--acbg);color:var(--ac)}
+.btn.neg{background:var(--outbg);color:var(--out)}
+.btn:disabled{opacity:.45}
+.pilula{border:0;background:var(--acbg);color:var(--ac);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;font-family:inherit;white-space:nowrap}
+.pilula.neg{background:var(--outbg);color:var(--out)}
+.sms{font-size:13px;color:var(--mut);background:var(--card2);border-radius:10px;padding:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word}
+.pend{box-shadow:inset 4px 0 0 var(--tr),var(--sombra)}
 .vazio{text-align:center;color:var(--mut);padding:26px 0}
 .barra{height:6px;border-radius:3px;background:var(--card2);margin-top:4px}
 .barra i{display:block;height:6px;border-radius:3px;background:var(--out)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
-nav .in{display:flex;max-width:600px;margin:0 auto}
-nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 0 8px;font:600 11px inherit;font-family:inherit;position:relative}
-nav button b{display:block;font-size:20px;line-height:1.2}
+.vermais{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:none;color:var(--ac);font-weight:600;font-size:15px;font-family:inherit;padding:10px 0 2px}
+.vermais svg{width:16px;height:16px}
+/* interruptor iOS */
+.sw{position:relative;display:inline-block;width:51px;height:31px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--card2);transition:.2s}
+.sw i:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:.2s}
+.sw input:checked+i{background:#34c759}
+@media (prefers-color-scheme:dark){.sw input:checked+i{background:var(--ac)}}
+.sw input:checked+i:after{transform:translateX(20px)}
+/* barra de separadores */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--linha);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .in{display:flex;max-width:620px;margin:0 auto}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:7px 0 5px;font-weight:500;font-size:10px;font-family:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:26px;height:26px}
 nav button.on{color:var(--ac)}
-.badge{position:absolute;top:4px;left:56%;background:var(--out);color:#fff;font-size:11px;border-radius:999px;padding:1px 6px;display:none}
-#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--tx);color:var(--page);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center;z-index:9}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:2px;left:54%;background:#ff3b30;color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:0 6px;min-width:18px;line-height:18px;display:none}
+/* aviso (com acção opcional) */
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:rgba(28,28,30,.94);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;transition:.25s;pointer-events:none;max-width:92%;text-align:center;z-index:9;display:flex;align-items:center;gap:14px}
 #toast.on{opacity:1;transform:translateX(-50%)}
-.id{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--ac);text-align:center;padding:10px;background:var(--card2);border-radius:12px;user-select:all;-webkit-user-select:all}
+#toast.com-acao{pointer-events:auto}
+#toast button{border:0;background:none;color:#5eead4;font-weight:800;font-size:15px;font-family:inherit;padding:2px 4px}
+/* folha que sobe de baixo (confirmações) */
+.folha{position:fixed;inset:0;z-index:20;display:none}
+.folha.on{display:block}
+.folha .fundo{position:absolute;inset:0;background:rgba(0,0,0,.35);animation:esmaece .2s}
+.folha .caixa{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;background:var(--page);border-radius:14px 14px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));animation:sobe .25s ease-out}
+.folha .pega{width:36px;height:5px;border-radius:3px;background:var(--linha);margin:0 auto 12px}
+@keyframes sobe{from{transform:translateY(100%)}to{transform:none}}
+@keyframes esmaece{from{opacity:0}to{opacity:1}}
+.id{font:700 22px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1px;color:var(--ac);text-align:center;padding:10px;background:var(--card2);border-radius:10px;user-select:all;-webkit-user-select:all}
+.voltar{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--ac);font-weight:400;font-size:17px;font-family:inherit;padding:6px 0}
+.voltar svg{width:22px;height:22px}
+.regra{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid var(--linha)}
+.regra:last-child{border:0}
+.regra .txt{flex:1;min-width:0;cursor:pointer}
+.regra .txt small{display:block;color:var(--mut);font-size:13px}
 ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+a{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="faixa"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="t-ini" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="t-sms" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></symbol>
+  <symbol id="t-apr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+  <symbol id="t-reg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="t-def" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="t-baixo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="t-cima" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="t-voltar" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+</svg>
 <header>
-  <h1>Auto<span>Fluxo</span></h1>
+  <div><small>AutoFluxo</small><h1 id="titulo">Início</h1></div>
   <span id="estado-lic"></span>
 </header>
 
@@ -110,6 +164,7 @@ ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
   <div class="card">
     <label class="l" style="margin-top:0">Recentes</label>
     <div id="recentes"></div>
+    <p class="mut peq" id="dica-desfazer" style="margin:8px 0 0;display:none">Toca num movimento para o desfazer.</p>
   </div>
 </section>
 
@@ -133,6 +188,13 @@ ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
 <!-- APROVAR -->
 <section class="view" id="v-apr">
   <div id="lista-pend"></div>
+  <div class="card" id="autos" style="display:none"></div>
+</section>
+
+<!-- REGRA do Automatizador (abre a partir de Definições) -->
+<section class="view" id="v-regra">
+  <button class="voltar" onclick="ir('def')"><svg class="i"><use href="#t-voltar"/></svg>Definições</button>
+  <div class="card" id="form-regra"></div>
 </section>
 
 <!-- REGISTAR -->
@@ -154,6 +216,14 @@ ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
       <textarea class="t" id="lic-codigo" style="min-height:90px" placeholder="XXXXXX-XXXXXX-…" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
       <button class="btn" onclick="activar()">Activar</button>
     </div>
+  </div>
+  <div class="card" id="cartao-auto">
+    <div class="row" style="align-items:center"><h2 style="margin:0">Automatizador</h2>
+      <label class="sw" style="flex:none"><input type="checkbox" id="auto-lig" onchange="ligarAuto(this.checked)" aria-label="Aprovar sozinho"><i></i></label></div>
+    <p class="mut peq" style="margin:6px 0 0">Aprova sozinho os SMS que encaixam nas tuas regras: conta, tipo, texto do SMS e valor máximo. SMS não reconhecidos nunca. Tudo se desfaz.</p>
+    <label class="l" id="regras-tit">As tuas regras</label>
+    <div id="regras"></div>
+    <button class="btn sec" onclick="abrirRegra()">Nova regra</button>
   </div>
   <div class="card">
     <h2>Saldos iniciais</h2>
@@ -177,21 +247,32 @@ ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
     <button class="btn sec" onclick="$('#f-copia').click()">Restaurar cópia de segurança</button>
     <p class="mut peq" id="ult-copia"></p>
   </div>
+  <div class="card" id="bloco-tutoriais" style="display:none">
+    <h2>Ajuda em vídeo</h2>
+    <div id="tutoriais"></div>
+  </div>
   <div class="card">
     <h2>Sobre</h2>
     <p class="mut peq">AutoFluxo Web <span id="versao"></span> · Fixer Solutions Technologies · <a href="guia.html" style="color:var(--ac)">Guia do iPhone</a> · <a href="../termos.html" style="color:var(--ac)">Termos</a></p>
-    <button class="btn neg" onclick="apagar()">Apagar os dados deste iPhone</button>
+  </div>
+  <div class="card" id="cartao-repor">
+    <h2>Repor dados</h2>
+    <p class="mut peq">Para começar de novo. Antes de apagar, a app guarda uma cópia neste iPhone (podes voltar atrás). A licença fica.</p>
+    <button class="btn sec" onclick="repor(false)">Apagar só os movimentos</button>
+    <button class="btn neg" onclick="repor(true)">Repor tudo (como app nova)</button>
+    <button class="btn sec" id="btn-recuperar" onclick="recuperarCopia()" style="display:none">Recuperar a cópia de antes da reposição</button>
   </div>
 </section>
 
 <nav><div class="in">
-  <button data-v="ini" class="on"><b>◎</b>Início</button>
-  <button data-v="sms"><b>⇩</b>SMS</button>
-  <button data-v="apr"><b>✓</b>Aprovar<span class="badge" id="badge"></span></button>
-  <button data-v="reg"><b>＋</b>Registar</button>
-  <button data-v="def"><b>⚙</b>Definições</button>
+  <button data-v="ini" class="on"><svg class="i"><use href="#t-ini"/></svg>Início</button>
+  <button data-v="sms"><svg class="i"><use href="#t-sms"/></svg>SMS</button>
+  <button data-v="apr"><svg class="i"><use href="#t-apr"/></svg>Aprovar<span class="badge" id="badge"></span></button>
+  <button data-v="reg"><svg class="i"><use href="#t-reg"/></svg>Registar</button>
+  <button data-v="def"><svg class="i"><use href="#t-def"/></svg>Definições</button>
 </div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
+<div class="folha" id="folha"><div class="fundo"></div><div class="caixa"><div class="pega"></div><div id="folha-conteudo"></div></div></div>
 
 <script src="parser.js"></script>
 <script src="calculos.js"></script>
@@ -199,8 +280,9 @@ ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
 <script src="local.js"></script>
 <script src="importar.js"></script>
 <script src="licenca.js"></script>
+<script src="../tutoriais.js" defer></script>
 <script>
-const VERSAO = '1.0';
+const VERSAO = '2.5';
 const DEF = {
   contas: ['Caixa', 'M-Pesa', 'e-Mola', 'Banco'],
   cs: ['Alimentação', 'Transporte', 'Casa', 'Comunicação', 'Saúde', 'Educação', 'Família', 'Pessoal', 'Lazer', 'Taxas', 'Outros'],
@@ -216,7 +298,40 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = s => Number(String(s).replace(/\s/g, '').replace(',', '.')) || 0;
 const SINAL = { entrada: '+', saida: '−', transferencia: '⇄' };
-function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(m, rotulo, fazer) {
+  const t = $('#toast'); t.textContent = m; t.classList.toggle('com-acao', !!fazer);
+  if (fazer) {
+    const b = document.createElement('button'); b.textContent = rotulo.toUpperCase();
+    b.onclick = () => { t.classList.remove('on', 'com-acao'); fazer(); };
+    t.appendChild(b);
+  }
+  t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on', 'com-acao'), fazer ? 6000 : 2600);
+}
+/** Folha que sobe de baixo. opcoes: {titulo, texto, sim, perigo, escrever}. Resolve true/false. */
+function folha(o) {
+  return new Promise(res => {
+    const f = $('#folha'), c = $('#folha-conteudo');
+    c.innerHTML = `<h2>${esc(o.titulo)}</h2><p class="mut peq" style="margin:0">${esc(o.texto)}</p>
+      ${o.escrever ? `<label class="l">Escreve ${esc(o.escrever)} para confirmar</label><input class="t" id="folha-campo" autocapitalize="characters" autocomplete="off">` : ''}
+      <button class="btn ${o.perigo ? 'neg' : ''}" id="folha-sim">${esc(o.sim)}</button>
+      <button class="btn sec" id="folha-nao">Cancelar</button>`;
+    const fechar = r => { f.classList.remove('on'); res(r); };
+    $('#folha-sim').onclick = () => {
+      if (o.escrever && $('#folha-campo').value.trim().toUpperCase() !== o.escrever) { toast('Escreve ' + o.escrever + ' para confirmar'); return; }
+      fechar(true);
+    };
+    $('#folha-nao').onclick = () => fechar(false);
+    f.querySelector('.fundo').onclick = () => fechar(false);
+    f.classList.add('on');
+  });
+}
+/** Seta "Ver mais (N)" / "Ver menos" (só aparece se a lista não cabe toda). */
+function verMais(total, visiveis, aberto, mudar) {
+  if (total <= visiveis) return '';
+  const id = 'vm' + Math.random().toString(36).slice(2, 7);
+  setTimeout(() => { const b = document.getElementById(id); if (b) b.onclick = () => mudar(!aberto); });
+  return `<button class="vermais" id="${id}">${aberto ? 'Ver menos' : 'Ver mais (' + (total - visiveis) + ')'}<svg class="i"><use href="#t-${aberto ? 'cima' : 'baixo'}"/></svg></button>`;
+}
 const H = b => Local.handle(b);
 
 /* ---------- licença ---------- */
@@ -245,6 +360,7 @@ function pintarLicenca() {
       <button class="btn" onclick="ir('def')">Activar</button>`;
   }
 }
+Local.podeAprovar = () => lic.podeUsar;
 function licenciado() { if (!lic.podeUsar) { toast('Activa o AutoFluxo em Definições → Licença'); return false; } return true; }
 async function activar() {
   const c = $('#lic-codigo').value.trim();
@@ -352,11 +468,42 @@ function pintarInicio() {
   $('#r-cat').innerHTML = r.porCategoria.length ? r.porCategoria.map(c => `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(c.categoria)}</span><b style="flex:0 0 auto">${fmt(c.total)}</b></div><div class="barra"><i style="width:${Math.round(c.total / max * 100)}%"></i></div></div>`).join('')
     : '<div class="vazio peq">Sem saídas aprovadas neste mês</div>';
   const rec = l.recentes || [];
-  $('#recentes').innerHTML = rec.length ? rec.slice(0, 20).map(x => `<div class="linha"><div><div>${esc(x.descricao || x.categoria || (x.conta + ' → ' + x.conta_destino))}</div>
-    <div class="mut peq">${esc(x.data)} · ${esc(x.tipo === 'transferencia' ? x.conta + ' → ' + x.conta_destino : x.conta + ' · ' + x.categoria)}</div></div>
+  $('#recentes').innerHTML = rec.length ? rec.slice(0, 20).map(x => `<div class="linha toque" data-id="${esc(x.id)}"><div><div>${esc(x.descricao || x.categoria || (x.conta + ' → ' + x.conta_destino))}</div>
+    <div class="mut peq">${esc(x.data)} · ${esc(x.tipo === 'transferencia' ? x.conta + ' → ' + x.conta_destino : x.conta + ' · ' + x.categoria)}${x.origem === 'auto' ? ' · automático' : ''}</div></div>
     <b class="v ${x.tipo}">${SINAL[x.tipo]} ${fmt(x.valor)}</b></div>`).join('') : '<div class="vazio peq">Sem movimentos ainda</div>';
+  $('#dica-desfazer').style.display = rec.length ? 'block' : 'none';
+  $('#recentes').querySelectorAll('.linha.toque').forEach(el => el.onclick = () => pedirDesfazer(rec.find(x => x.id === el.dataset.id)));
 }
-function pintar() { pintarInicio(); pintarPendentes(); }
+
+/* ---------- desfazer / refazer ---------- */
+async function pedirDesfazer(m) {
+  if (!m) return;
+  const oQue = m.sms ? 'Volta para Aprovar e deixa de contar nos saldos.' : 'Sai da lista e dos saldos.';
+  if (!await folha({ titulo: 'Desfazer este lançamento?', texto: `${fmt(m.valor)} MZN · ${m.conta}. ${oQue} Podes refazer logo a seguir.`, sim: 'Desfazer', perigo: true })) return;
+  desfazer(m.id);
+}
+function desfazer(id) {
+  const r = H({ acao: 'desfazer', id });
+  if (!r.ok) { toast(r.erro); return; }
+  pintar();
+  toast(r.desfeito.removido ? 'Lançamento desfeito' : 'Desfeito: voltou para Aprovar', 'Refazer', () => {
+    toast(H({ acao: 'refazer', desfeito: r.desfeito }).ok ? 'Refeito ✓' : 'Já foi tratado de outra forma'); pintar();
+  });
+}
+let verAutos = false;
+function pintarAutos() {
+  const todos = H({ acao: 'listar' }).automaticos || [];
+  const box = $('#autos');
+  box.style.display = todos.length ? 'block' : 'none';
+  if (!todos.length) return;
+  const lista = verAutos ? todos : todos.slice(0, 3);
+  box.innerHTML = `<label class="l" style="margin-top:0">Aprovados automaticamente (${todos.length})</label>` +
+    lista.map(m => `<div class="regra"><div class="txt">${esc(m.descricao || m.categoria)}<small>${esc(m.data)} · ${esc(m.tipo === 'transferencia' ? m.conta + ' → ' + m.conta_destino : m.conta + ' · ' + m.categoria)} · ${fmt(m.valor)}</small></div>
+      <button class="pilula neg" data-id="${esc(m.id)}">Desfazer</button></div>`).join('') +
+    verMais(todos.length, 3, verAutos, v => { verAutos = v; pintarAutos(); });
+  box.querySelectorAll('.pilula').forEach(b => b.onclick = () => desfazer(b.dataset.id));
+}
+function pintar() { pintarInicio(); pintarPendentes(); pintarAutos(); }
 
 /* ---------- SMS ---------- */
 function resumoImport(r) {
@@ -393,7 +540,8 @@ function abrirDef() {
   $('#d-contas').value = cfg.contas.join(', '); $('#d-cs').value = cfg.cs.join(', '); $('#d-ce').value = cfg.ce.join(', ');
   const u = Ponte.cfg.get().ultimaCopia;
   $('#ult-copia').textContent = u ? 'Última cópia: ' + new Date(u).toLocaleDateString('pt-PT') : 'Ainda não fizeste nenhuma cópia.';
-  pintarLicenca();
+  $('#btn-recuperar').style.display = Ponte.copiaRepor.get() ? 'block' : 'none';
+  pintarRegras(); pintarLicenca();
 }
 function guardarDef() {
   const novo = { contas: lista($('#d-contas').value), cs: lista($('#d-cs').value), ce: lista($('#d-ce').value) };
@@ -445,15 +593,94 @@ function restaurarCopia(inp) {
   };
   rd.readAsText(f, 'utf-8');
 }
-function apagar() {
-  if (!confirm('Apagar todos os movimentos e saldos deste iPhone? Faz antes uma cópia de segurança. A licença fica.')) return;
-  Ponte.apagarDados(); Local._reset(); toast('Dados apagados'); pintar(); abrirDef();
+/* ---------- Automatizador ---------- */
+const TIPOS = { '': 'Qualquer', saida: 'Saída', entrada: 'Entrada', transferencia: 'Transferência' };
+let verRegras = false, regraAberta = null;
+function resumoRegra(r) {
+  const se = [r.conta, r.tipo ? TIPOS[r.tipo].toLowerCase() : '', r.contem ? 'contém "' + r.contem + '"' : '',
+    r.min > 0 ? fmt(r.min) + ' a ' + fmt(r.max) + ' MT' : 'até ' + fmt(r.max) + ' MT'].filter(Boolean).join(' · ');
+  const entao = r.tipo === 'transferencia' && r.destino ? 'para ' + r.destino : (r.categoria || 'categoria sugerida');
+  return 'SE ' + se + ' → ' + entao;
+}
+function pintarRegras() {
+  const { regras, autoAprovar } = H({ acao: 'regras' });
+  $('#auto-lig').checked = autoAprovar;
+  $('#regras-tit').textContent = 'As tuas regras (' + regras.length + ')';
+  const lista = verRegras ? regras : regras.slice(0, 3);
+  $('#regras').innerHTML = (regras.length ? '' : '<p class="mut peq" style="margin:0">Ainda não tens regras. Ex.: SE M-Pesa · contém "EDM" · até 1.000 MT → Casa.</p>') +
+    lista.map(r => `<div class="regra"><div class="txt" data-id="${esc(r.id)}" style="${r.activa === false ? 'opacity:.5' : ''}">${esc(r.nome)}<small>${esc(resumoRegra(r))}</small></div>
+      <label class="sw"><input type="checkbox" data-id="${esc(r.id)}" ${r.activa === false ? '' : 'checked'} aria-label="Regra activa"><i></i></label></div>`).join('') +
+    verMais(regras.length, 3, verRegras, v => { verRegras = v; pintarRegras(); });
+  $('#regras').querySelectorAll('.txt').forEach(el => el.onclick = () => abrirRegra(el.dataset.id));
+  $('#regras').querySelectorAll('input[type=checkbox]').forEach(el => el.onchange = () => {
+    const r = regras.find(x => x.id === el.dataset.id);
+    H({ acao: 'regra_guardar', regra: Object.assign({}, r, { activa: el.checked }) }); pintarRegras(); pintar();
+  });
+}
+function ligarAuto(v) { H({ acao: 'auto', ligado: v }); toast(v ? 'Aprovação automática ligada' : 'Aprovação automática desligada'); }
+function abrirRegra(id) {
+  const r = id ? H({ acao: 'regras' }).regras.find(x => x.id === id) : null;
+  regraAberta = Object.assign({ id: '', nome: '', conta: '', tipo: '', contem: '', min: 0, max: 0, categoria: '', destino: '', activa: true }, r || {});
+  ir('regra'); pintarFormRegra();
+}
+function pintarFormRegra() {
+  const r = regraAberta, el = $('#form-regra');
+  const chips = (arr, sel, k, nomes) => arr.map(c => `<button type="button" data-k="${k}" data-c="${esc(c)}" class="${c === sel ? 'on' : ''}">${esc(nomes ? nomes[c] : (c || 'Qualquer'))}</button>`).join('');
+  const cats = r.tipo === 'entrada' ? cfg.ce : r.tipo === 'saida' ? cfg.cs : [...new Set([...cfg.cs, ...cfg.ce])];
+  el.innerHTML = `<h2>${r.id ? 'Editar regra' : 'Nova regra'}</h2>
+    <label class="l">Nome</label><input class="t" id="rg-nome" placeholder="ex.: Luz da casa" value="${esc(r.nome)}">
+    <label class="l">SE a conta for</label><div class="chips">${chips(['', ...cfg.contas], r.conta, 'conta')}</div>
+    <label class="l">e o tipo for</label><div class="chips">${chips(Object.keys(TIPOS), r.tipo, 'tipo', TIPOS)}</div>
+    <label class="l">e o SMS contiver (nome, número, entidade)</label><input class="t" id="rg-contem" placeholder="ex.: EDM, 84 111 1111, Ana" value="${esc(r.contem)}">
+    <label class="l">e o valor estiver entre (MT)</label>
+    <div class="row" style="align-items:center"><input class="t" id="rg-min" inputmode="decimal" placeholder="0" value="${r.min ? esc(r.min) : ''}"><span style="flex:0">e</span><input class="t" id="rg-max" inputmode="decimal" placeholder="máximo" value="${r.max ? esc(r.max) : ''}"></div>
+    ${r.tipo === 'transferencia'
+      ? `<label class="l">ENTÃO aprovar com destino</label><div class="chips">${chips(['', ...cfg.contas], r.destino, 'destino', Object.assign({ '': 'O que a app ler' }, Object.fromEntries(cfg.contas.map(c => [c, c]))))}</div>`
+      : `<label class="l">ENTÃO aprovar com a categoria</label><div class="chips">${chips(['', ...cats], r.categoria, 'categoria', Object.assign({ '': 'A sugerida' }, Object.fromEntries(cats.map(c => [c, c]))))}</div>`}
+    <p class="mut peq">Acima do valor máximo a app pergunta sempre. SMS que a app não reconhece nunca são aprovados sozinhos.</p>
+    <button class="btn" id="rg-guardar">Guardar regra</button>
+    ${r.id ? '<button class="btn neg" id="rg-apagar">Apagar regra</button>' : ''}`;
+  const ler = () => { r.nome = $('#rg-nome').value; r.contem = $('#rg-contem').value.trim(); r.min = num($('#rg-min').value); r.max = num($('#rg-max').value); };
+  el.querySelectorAll('.chips button').forEach(b => b.onclick = () => { ler(); r[b.dataset.k] = b.dataset.c; if (b.dataset.k === 'tipo') { r.categoria = ''; r.destino = ''; } pintarFormRegra(); });
+  $('#rg-guardar').onclick = () => {
+    ler();
+    const g = H({ acao: 'regra_guardar', regra: Object.assign({}, r, { categoria: r.tipo === 'transferencia' ? '' : r.categoria, destino: r.tipo === 'transferencia' ? r.destino : '' }) });
+    if (!g.ok) { toast(g.erro); return; }
+    toast(g.aprovados ? 'Regra guardada ✓ · ' + g.aprovados + ' aprovado(s) agora' : 'Regra guardada ✓'); ir('def'); pintar();
+  };
+  if (r.id) $('#rg-apagar').onclick = async () => {
+    if (!await folha({ titulo: 'Apagar esta regra?', texto: 'Os movimentos já aprovados ficam como estão.', sim: 'Apagar', perigo: true })) return;
+    H({ acao: 'regra_apagar', id: r.id }); toast('Regra apagada'); ir('def');
+  };
+}
+
+/* ---------- repor dados ---------- */
+async function repor(tudo) {
+  const ok = await folha({ titulo: tudo ? 'Repor tudo?' : 'Apagar os movimentos?', perigo: true, escrever: 'REPOR', sim: 'Repor',
+    texto: tudo ? 'Apaga movimentos, saldos iniciais, regras, contas e categorias.' : 'Apaga os movimentos aprovados e por aprovar. Saldos iniciais, regras e categorias ficam.' });
+  if (!ok) return;
+  const r = H({ acao: 'repor', tudo });
+  Ponte.copiaRepor.set(JSON.stringify({ estado: r.copia, definicoes: { contas: cfg.contas, cs: cfg.cs, ce: cfg.ce } }));
+  if (tudo) { Object.assign(cfg, DEF); Ponte.cfg.set({ contas: DEF.contas, cs: DEF.cs, ce: DEF.ce }); montarRegisto(); }
+  pintar(); abrirDef();
+  toast(tudo ? 'Tudo reposto: a app voltou ao início' : 'Movimentos apagados', 'Desfazer', recuperarCopia);
+}
+function recuperarCopia() {
+  let c = null;
+  try { c = JSON.parse(Ponte.copiaRepor.get() || 'null'); } catch (e) { c = null; }
+  if (!c) { toast('Não há cópia para recuperar'); return; }
+  const r = H({ acao: 'voltar_copia', copia: c.estado });
+  if (!r.ok) { toast('Cópia inválida'); return; }
+  if (c.definicoes) { Object.assign(cfg, c.definicoes); Ponte.cfg.set(c.definicoes); montarRegisto(); }
+  toast(r.movimentos + ' movimento(s) recuperado(s)'); pintar(); abrirDef();
 }
 
 /* ---------- navegação ---------- */
+const TITULOS = { ini: 'Início', sms: 'SMS', apr: 'Aprovar', reg: 'Registar', def: 'Definições', regra: 'Regra' };
 function ir(v) {
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === (v === 'regra' ? 'def' : v)));
+  $('#titulo').textContent = TITULOS[v] || 'AutoFluxo';
   if (v === 'def') abrirDef();
   if (v === 'ini' || v === 'apr') pintar();
   scrollTo(0, 0);
