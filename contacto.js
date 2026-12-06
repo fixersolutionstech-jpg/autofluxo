@@ -4,7 +4,7 @@
 (function () {
   var WHATSAPP = '258843984003';
   var TELEFONE = '+258843984003';
-  var CONTADOR = ''; // ex.: 'https://autofluxo.goatcounter.com/count' (o Melven cria a conta)
+  var CONTADOR = 'https://autofluxo.goatcounter.com/count'; // conta GoatCounter criada a 2026-12-06 (painel: autofluxo.goatcounter.com)
 
   var pagina = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   var ref = '';
@@ -15,11 +15,13 @@
 
   /* ---------- contador ---------- */
   function contar(evento) {
-    if (!CONTADOR) return;
+    if (!CONTADOR || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return; // só no site publicado
     var p = evento ? 'evento/' + evento : location.pathname;
     var q = '?p=' + encodeURIComponent(p) + (evento ? '&e=true' : '') +
       '&r=' + encodeURIComponent(evento ? '' : document.referrer) +
-      (ref ? '&q=' + encodeURIComponent('ref=' + ref) : '') + '&rnd=' + Math.random().toString(36).slice(2);
+      (evento ? '' : '&t=' + encodeURIComponent(document.title)) + (ref ? '&q=' + encodeURIComponent('?ref=' + ref) : '') +
+      '&s=' + encodeURIComponent(screen.width + ',' + screen.height + ',' + (window.devicePixelRatio || 1)) +
+      '&b=0&rnd=' + Math.random().toString(36).slice(2);
     try { if (navigator.sendBeacon) { navigator.sendBeacon(CONTADOR + q); return; } } catch (e) {}
     new Image().src = CONTADOR + q;
   }
