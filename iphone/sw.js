@@ -1,6 +1,6 @@
 // AutoFluxo Web: rede primeiro (versão nova assim que houver internet), cache para abrir sem rede.
 // Os dados nunca passam por aqui: vivem no armazenamento do navegador.
-const C = 'autofluxo-web-dff2e9024e';
+const C = 'autofluxo-web-881ea5db95';
 const ASSETS = ['./', 'index.html', 'guia.html', 'parser.js', 'calculos.js', 'ponte.js', 'local.js', 'importar.js', 'licenca.js',
   'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS))); self.skipWaiting(); });

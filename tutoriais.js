@@ -10,7 +10,7 @@
     { titulo: 'Automatizador: criar regras', dur: '1 min', url: '' },
     { titulo: 'Saldo do SMS e saldo inicial', dur: '1 min', url: '' },
     { titulo: 'Pagar e activar o código', dur: '1 min', url: '' },
-    { titulo: 'iPhone: Atalhos + AutoFluxo Web', dur: '1 min 30 s', url: '' },
+    { titulo: 'iPhone: Atalhos + AutoFluxo Web', dur: '8 min', url: 'https://youtu.be/5DIvR9e7chE' },
     { titulo: 'Afiliados: ganhar 20%', dur: '45 s', url: '' }
   ];
   window.AF_TUTORIAIS = TUTORIAIS;
